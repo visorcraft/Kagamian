@@ -420,7 +420,7 @@ static void test_controls_page(void)
     snprintf(st.net_ssid, sizeof(st.net_ssid), "TestNet");
     snprintf(st.time_str, sizeof(st.time_str), "18:30");
     snprintf(st.status_str, sizeof(st.status_str), "Neon Fox");
-    snprintf(st.fw_version, sizeof(st.fw_version), "1.4.0");
+    snprintf(st.fw_version, sizeof(st.fw_version), "1.5.0");
     st.free_psram_kb = 25250u;
     st.free_internal_kb = 148u;
     st.c6_csi_ready = true;

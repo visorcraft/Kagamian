@@ -2,7 +2,11 @@
 
 All notable changes to **Kagamian** are documented in this file.
 
-## [Unreleased]
+## [1.5.0] - 2026-12-24
+
+Adds smoothed hardware-calibrated LiPo battery monitoring (`GPIO53`), on-screen
+battery indicators, an auto-detecting external coin-cell I²C RTC driver
+(`RX8025T`), and read-only I²C diagnostics.
 
 ### Added
 

@@ -6278,7 +6278,7 @@ static void populate_live_system_mind_locked(face_mind_t *m, const mind_sys_ctx_
     char audio_sub[48];
     const esp_app_desc_t *desc = esp_app_get_description();
     snprintf(p4_sub, sizeof(p4_sub), "v%.16s \xC2\xB7 up %lum",
-             (desc != NULL && desc->version[0] != '\0') ? desc->version : "1.4.0",
+             (desc != NULL && desc->version[0] != '\0') ? desc->version : "1.5.0",
              (unsigned long)up_m);
     if (wifi_ok) {
         snprintf(wifi_sub, sizeof(wifi_sub), "Online \xC2\xB7 %d dBm", rssi);

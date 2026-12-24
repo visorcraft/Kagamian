@@ -276,7 +276,7 @@ Each step supports:
 - `anims` / `animate NAME [LOOPS]` / `stopanim`
 - One-word custom expression shortcuts (e.g., `purr`, `overclock`, `boing`)
 
-### MCP Tools (`tools/bin/face-mcp` v1.4.0, 43 tools total)
+### MCP Tools (`tools/bin/face-mcp` v1.5.0, 43 tools total)
 
 - `face_list_presets` — list all presets and active pack status
 - `face_load_preset` — switch preset (`persist` default `true`)

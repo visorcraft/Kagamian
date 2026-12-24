@@ -358,7 +358,7 @@ static void handle_mock_http_conn(mock_server_t *m, int cfd) {
             }
         }
     } else if (strcmp(path, "/api/info") == 0) {
-        const char *j = "{\"ok\":true,\"version\":\"1.4.0\",\"wifi\":{\"connected\":true,\"ssid\":\"MockNet\",\"ip\":\"127.0.0.1\"}}";
+        const char *j = "{\"ok\":true,\"version\":\"1.5.0\",\"wifi\":{\"connected\":true,\"ssid\":\"MockNet\",\"ip\":\"127.0.0.1\"}}";
         send_http_resp(cfd, 200, "application/json", (const uint8_t *)j, strlen(j));
     } else if (strcmp(path, "/api/pack") == 0 && strcmp(method, "GET") == 0) {
         const char *j = "{\"ok\":true,\"id\":\"classic\",\"name\":\"Classic\"}";
@@ -784,8 +784,8 @@ static void test_face_mcp(const char *mcp_bin, mock_server_t *srv) {
         int rc = -1;
         char *argv[] = { (char *)mcp_bin, "--help", NULL };
         CHECK(run_cli(argv, NULL, &out, &err_s, &rc) == 0 && rc == 0 &&
-              out && strstr(out, "face-mcp") != NULL && strstr(out, "1.4.0") != NULL,
-              "face-mcp --help exits 0 with version 1.4.0");
+              out && strstr(out, "face-mcp") != NULL && strstr(out, "1.5.0") != NULL,
+              "face-mcp --help exits 0 with version 1.5.0");
         free(out); free(err_s);
     }
 
@@ -807,7 +807,7 @@ static void test_face_mcp(const char *mcp_bin, mock_server_t *srv) {
           "initialize capabilities.tools is object");
     kag_json_t *si = kag_json_get(res, "serverInfo");
     CHECK_STREQ(kag_json_get_str(si, "name", ""), "kagamian", "serverInfo.name == kagamian");
-    CHECK_STREQ(kag_json_get_str(si, "version", ""), "1.4.0", "serverInfo.version == 1.4.0");
+    CHECK_STREQ(kag_json_get_str(si, "version", ""), "1.5.0", "serverInfo.version == 1.5.0");
     kag_json_free(r);
 
     /* 2. notifications/initialized & notification without id must be silent */

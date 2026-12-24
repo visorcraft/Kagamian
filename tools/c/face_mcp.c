@@ -1,5 +1,5 @@
 /*
- * face_mcp.c — Pure-C11 MCP stdio JSON-RPC 2.0 server for Kagamian (v1.4.0).
+ * face_mcp.c — Pure-C11 MCP stdio JSON-RPC 2.0 server for Kagamian (v1.5.0).
  *
  * Full parity with tools/face_mcp.py across all 39 MCP tools and all Codex
  * security/protocol audit hardenings (I-8, M28-H1, R2-M28-M1, M28-L2,
@@ -37,7 +37,7 @@
 
 #define MCP_PROTOCOL_VERSION "2024-11-05"
 #define MCP_SERVER_NAME      "kagamian"
-#define MCP_SERVER_VERSION   "1.4.0"
+#define MCP_SERVER_VERSION   "1.5.0"
 #define MCP_MAX_LINE_BYTES   (8u * 1024u * 1024u)
 
 #define FACE_DESC \

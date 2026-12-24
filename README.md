@@ -17,7 +17,7 @@ Kagamian turns an **ESP32-P4X-Function-EV-Board** (ESP32-P4 rev v3.2, 1024×600
 JD9165 DSI touch panel, OV02C10 camera, ES8311 audio, ESP32-C6 Wi-Fi, IP101GR
 Ethernet, MicroSD) into a physical desk companion that AI agents drive over
 USB, Wi-Fi, or wired Ethernet (`kagamian.local`). It combines portable C99
-firmware with pure-C11 native host tools (`tools/bin/*`), a 43-tool MCP v1.4.0 server, an
+firmware with pure-C11 native host tools (`tools/bin/*`), a 43-tool MCP v1.5.0 server, an
 OpenCode plugin, and a 7-suite hardware benchmark runner — zero Python runtime
 dependencies.
 
@@ -137,7 +137,7 @@ All screenshots are real `1024×600` framebuffer captures directly from the ESP3
   carousel on MicroSD with automatic capped SPIFFS fallback.
 - **Agent runtime, 43-tool MCP & opt-in hardware expansion**: priority+TTL
   arbitration with 10 activity states and 5 NVS-persisted profiles
-  (`face_agent`), `tools/bin/face-mcp` **v1.4.0 (43 tools)**, and
+  (`face_agent`), `tools/bin/face-mcp` **v1.5.0 (43 tools)**, and
   default-disabled `hw_expand` drivers (LEDC pan-tilt servo neck, RMT WS2812
   bias-light aura, I2C SCD41/BME280) guarded by a 41-pin reserved-GPIO deny-list.
 - **Kagamian OS App Launcher & 2-way host companion**: tap the top-right
@@ -298,7 +298,7 @@ Start at the [documentation index](docs/README.md).
 | Need | Document |
 | --- | --- |
 | Custom face packs, A/B storage, UTF-8/icons & animations | [11-custom-faces.md](docs/11-custom-faces.md) |
-| Full API, `:82` voice, `:83` display stream, M23–M29 & MCP v1.4.0 | [12-api-voice-vision-agents.md](docs/12-api-voice-vision-agents.md) |
+| Full API, `:82` voice, `:83` display stream, M23–M29 & MCP v1.5.0 | [12-api-voice-vision-agents.md](docs/12-api-voice-vision-agents.md) |
 | Hardware benchmark suite, M18/M22 baselines & M28 verification | [benchmarks/README.md](benchmarks/README.md) |
 | Build, flash, OTA & USB console commands | [04-build-flash-watch.md](docs/04-build-flash-watch.md) |
 | Board hardware, corrected pinout & verified parts | [01-the-board.md](docs/01-the-board.md) |
@@ -309,7 +309,7 @@ Start at the [documentation index](docs/README.md).
 | Troubleshooting symptoms, causes & fixes | [06-troubleshooting.md](docs/06-troubleshooting.md) |
 | Plain-language glossary | [07-glossary.md](docs/07-glossary.md) |
 | Chronological engineering log (2026-12-21 – 2026-12-23) | [08-record-2026-12-21.md](docs/08-record-2026-12-21.md) |
-| Release notes (`v1.4.0`) | [CHANGELOG.md](CHANGELOG.md) |
+| Release notes (`v1.5.0`) | [CHANGELOG.md](CHANGELOG.md) |
 
 ## Repository layout
 
@@ -344,7 +344,7 @@ tools/c/                        pure-C11 host foundation (kag_*) & native tool s
   serial_capture.c              -> tools/bin/serial-capture (libc-only USB capture)
   face_cmd.c                    -> tools/bin/face-cmd (libc-only USB command/shot/mic CLI)
   face_ctl.c                    -> tools/bin/face-ctl (Wi-Fi CLI: TCP/WS/HTTP/M1-M29/OTA/C6-OTA)
-  face_mcp.c                    -> tools/bin/face-mcp (MCP stdio server v1.4.0, 43 tools)
+  face_mcp.c                    -> tools/bin/face-mcp (MCP stdio server v1.5.0, 43 tools)
   face_stream.c                 -> tools/bin/face-stream (live :83/ws/display VCSD streamer)
   face_voice.c                  -> tools/bin/face-voice (PTT & full-duplex :82/ws/voice + NLMS AEC)
   face_desk.c                   -> tools/bin/face-desk (Desk Vision --look, --sketch, --watch)

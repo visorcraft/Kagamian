@@ -234,7 +234,7 @@ full-duplex voice, inbound display stream, touch prompts, native widgets,
 shared camera hub, vision attention, semantic agent, M23–M29 (Glass Mind,
 Tactile Canvas & Desk Look, Procedural Synth, Living Room Sense, Desk World,
 Scrapbook, opt-in HW expansion, RuView Wi-Fi CSI & C6 OTA), pure-C11 host tools,
-and 43-tool MCP v1.4.0
+and 43-tool MCP v1.5.0
 reference**, see **[12-api-voice-vision-agents.md](12-api-voice-vision-agents.md)**.
 
 USB console commands added for Milestones 16–29:

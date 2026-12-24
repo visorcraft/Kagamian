@@ -568,7 +568,7 @@ enabled subsystems, or any pin in the board-specific deny-list below with HTTP
 
 ---
 
-## Pure-C11 Host Tooling & MCP Server v1.4.0 (43 Tools)
+## Pure-C11 Host Tooling & MCP Server v1.5.0 (43 Tools)
 
 Build all 10 native C11 binaries into `tools/bin/` with `make -C tools` (and run
 all 1,097 host C tests with `make -C tools test asan`):
@@ -583,12 +583,12 @@ all 1,097 host C tests with `make -C tools test asan`):
 | `tools/bin/face-os` | `tools/c/face_os.c` | 2-way Kagamian OS host companion daemon (8 s heartbeat, registers `next_pack` + up to 4 custom `--app` tiles, listens on TCP `:5555` for `app_launch`, manages `voice_chat`/`screen_stream`/`desk_look`/`next_pack`/`mind`/custom child processes; `--demo`, `--once`, `--timeout`, `--dry-run`) |
 | `tools/bin/face-stream` | `tools/c/face_stream.c` | Live inbound display streamer for `:83/ws/display` (`VCSD` framing, native RGB24 `--demo`, `--video`, `--image`, `--pip`, `--caption`) |
 | `tools/bin/face-bench` | `tools/c/face_bench.c` | Repeatable 7-suite hardware benchmark & regression CLI (`net`, `render`, `camera`, `voice`, `agent`, `media`, `display`; `--compare`, `--save`, `--strict-net`, `--dry-run`; see [../benchmarks/README.md](../benchmarks/README.md)) |
-| `tools/bin/face-mcp` | `tools/c/face_mcp.c` | Pure-C11 MCP stdio server **v1.4.0** exposing **43 tools** to AI agents (`0700` private dir, atomic `O_NOFOLLOW` `0600` writes, strict JSON-RPC & argument validation) |
+| `tools/bin/face-mcp` | `tools/c/face_mcp.c` | Pure-C11 MCP stdio server **v1.5.0** exposing **43 tools** to AI agents (`0700` private dir, atomic `O_NOFOLLOW` `0600` writes, strict JSON-RPC & argument validation) |
 | `tools/bin/face-voice` | `tools/c/face_voice.c` | Voice companion daemon supporting PTT (`/api/mic/start\|stop`) and full-duplex (`--duplex`, `:82/ws/voice`, `--chat` VAD→STT→LLM→TTS, 128-tap NLMS AEC, `--wake-word`, `--tap-toggle`, `--tts-test`, `--soak-seconds N`) |
 | `tools/c/kag_*.{h,c}` | `tools/c/` | Shared pure-C11 host foundation library (`kag_json`, `kag_fs`, `kag_net`, `kag_media`, `kag_dsp`, `kag_client`) |
 | `tools/opencode-plugin/kagamian.mjs` | `tools/opencode-plugin/` | OpenCode v2/v1 plugin maintaining a single coalescing TCP client emitting semantic `activity` leases (`source: "opencode", priority: 50, ttl_ms: 45000`), plus optional **`KAGAMIAN_MIND=1`** Glass Mind / Swarm Terrarium mirroring over `POST /api/mind` |
 
-### All 43 MCP Tools (`tools/bin/face-mcp` v1.4.0)
+### All 43 MCP Tools (`tools/bin/face-mcp` v1.5.0)
 
 | Group | Tools |
 | --- | --- |

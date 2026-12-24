@@ -2,6 +2,6 @@
 # Docs: ../../README.md and ../../docs/12-api-voice-vision-agents.md
 cmake_minimum_required(VERSION 3.22)
 
-set(PROJECT_VER "1.4.0")
+set(PROJECT_VER "1.5.0")
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
-project(kagamian VERSION 1.4.0)
+project(kagamian VERSION 1.5.0)

@@ -31,7 +31,7 @@ only **expected** (or physically unplugged).
 | No. | File | Covers |
 | --- | --- | --- |
 | 11 | [11-custom-faces.md](11-custom-faces.md) | **Custom face packs & animations:** dual-slot A/B SPIFFS persistence, UTF-8/icons/AA text, JSON schema, all 7 presets, CLI/HTTP/MCP examples |
-| 12 | [12-api-voice-vision-agents.md](12-api-voice-vision-agents.md) | **API & runtime reference:** `:80`/`:81`/`:82`/`:83`/`:5555` + UDP `:5005`, auth, `face_proto`, full-duplex `VCVA` voice + turnkey chat, `:83` `VCSD` display stream + PiP, prompts & widgets, camera hub + vision attention, agent runtime, M23–M29 (Glass Mind, Tactile Canvas & Desk Look, Procedural Synth, Living Room Sense, Desk World, Scrapbook, opt-in HW expansion + reserved GPIO table, RuView Wi-Fi CSI & C6 OTA), pure-C11 host tools (`tools/bin/*`), and 43-tool MCP v1.4.0 |
+| 12 | [12-api-voice-vision-agents.md](12-api-voice-vision-agents.md) | **API & runtime reference:** `:80`/`:81`/`:82`/`:83`/`:5555` + UDP `:5005`, auth, `face_proto`, full-duplex `VCVA` voice + turnkey chat, `:83` `VCSD` display stream + PiP, prompts & widgets, camera hub + vision attention, agent runtime, M23–M29 (Glass Mind, Tactile Canvas & Desk Look, Procedural Synth, Living Room Sense, Desk World, Scrapbook, opt-in HW expansion + reserved GPIO table, RuView Wi-Fi CSI & C6 OTA), pure-C11 host tools (`tools/bin/*`), and 43-tool MCP v1.5.0 |
 
 ### Daily Operations, Troubleshooting & Engineering Log
 
@@ -84,7 +84,7 @@ Outside this folder: [../README.md](../README.md) (project overview),
 | How do I flash over USB? | `tools/esp-env.sh idf.py -C firmware/face -p /dev/ttyACM0 flash` | [04](04-build-flash-watch.md) |
 | How do I update over Wi-Fi? | `./tools/bin/face-ctl ota firmware/face/build/kagamian.bin` (build once with `make -C tools`) | [04](04-build-flash-watch.md), [12](12-api-voice-vision-agents.md) |
 | Which network ports does the face serve? | `:80` HTTP/WS + dashboard, `:81` MJPEG, `:82` full-duplex voice WS, `:83` inbound display WS, `:5555` TCP JSON, UDP `:5005` optional RuView CSI | [12](12-api-voice-vision-agents.md) |
-| How do AI agents connect? | `./tools/bin/face-mcp` v1.4.0 (43 MCP tools) or `tools/opencode-plugin/kagamian.mjs` (optional `KAGAMIAN_MIND=1`) | [12](12-api-voice-vision-agents.md) |
+| How do AI agents connect? | `./tools/bin/face-mcp` v1.5.0 (43 MCP tools) or `tools/opencode-plugin/kagamian.mjs` (optional `KAGAMIAN_MIND=1`) | [12](12-api-voice-vision-agents.md) |
 | Why "Permission denied" on `/dev/ttyACM0`? | Serial port group; restart computer or use `tools/esp-env.sh` | [02](02-this-computer.md), [06](06-troubleshooting.md) |
 | Why does the board restart when connecting? | Normal: USB Serial/JTAG control line toggles reset | [04](04-build-flash-watch.md), [06](06-troubleshooting.md) |
 | Is there an LED to blink? | No | [01](01-the-board.md) |

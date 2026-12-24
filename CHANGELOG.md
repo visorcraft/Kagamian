@@ -2,6 +2,44 @@
 
 All notable changes to **Kagamian** are documented in this file.
 
+## [Unreleased]
+
+### Added
+
+- **Smoothed LiPo Battery Monitor (`firmware/face/main/battery.{h,c}`):**
+  Hardware-calibrated `GPIO53` (`ADC_UNIT_2`, `ADC_CHANNEL_4`, 12-bit,
+  `ADC_ATTEN_DB_12`) monitor using the Guition JC1060P470 schematic's
+  **`68 kΩ / 100 kΩ` (`1.68×`)** divider and eFuse curve-fitting calibration
+  (linear fallback), reserved in `hw_expand.c`. Uses a 32-sample trimmed mean
+  (middle 20), time-gated Q8 fixed-point EMA with a plug/unplug step detector,
+  conservative software charging inference, and monotonic hysteretic `%`
+  filtering to suppress Wi-Fi/backlight load ripple (verified live unplugged on
+  battery: `instant_mv` `3933–3955 mV` smoothed to `3948–3950 mV`,
+  `76% -> 75%` with zero bouncing).
+- **Battery UI Indicators (`face_hud.c`, `face_hud_page.c`, `face_launcher.c`):**
+  Renders live battery status only when `battery_present` is true: a top-right
+  closed-HUD pill on the face screen (tapping opens Controls), plus header
+  icon + `%` + voltage readouts in the App Launcher and full-screen Controls
+  page (`+0 KB` PSRAM overhead).
+- **Auto-Detecting External Coin-Cell I²C RTC Driver (`firmware/face/main/ext_rtc.{h,c}`):**
+  Probes the shared BSP I²C bus (`GPIO7`/`GPIO8`) for **Epson `RX8025T`**
+  (`0x32`, **verified live on hardware**), `RX8130CE` (`0x32`, keeping
+  `CHGEN=0` so primary CR1220 coin cells are never charged), `PCF8563`/`BM8563`
+  (`0x51`), and `DS3231` (`0x68`). Restores system UTC time on boot before
+  Wi-Fi/SNTP using pure-C99 civil-date math (no `TZ`/`mktime()` skew) and
+  writes SNTP updates back to the RTC on Core 0. Internal `ESP_VBAT_INIT_AUTO`
+  remains OFF for CR1220 safety.
+- **Diagnostics & API:** Added `GET /api/battery`, read-only `GET /api/i2c`
+  (bus scan + RTC status), `battery` (including `instant_mv`) and
+  `clock.rtc_*` fields in `/api/info`, and the USB console `battery` command.
+
+### Fixed
+
+- **Closed-HUD Pill Poke Parity (`face_app.c`, `face_hud.c`):** Updated
+  `face_app_poke()` to dispatch `face_hud_touch()` when Controls is closed
+  (matching `poll_touch()`) and added comfortable touch padding around the
+  closed battery pill so tapping it reliably opens Controls.
+
 ## [1.4.0] - 2026-12-24
 
 Replaces the floating Controls face overlay with a dedicated, full-screen

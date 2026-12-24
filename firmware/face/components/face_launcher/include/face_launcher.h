@@ -79,6 +79,10 @@ typedef struct {
     uint32_t border_rgb;
     uint32_t fg_rgb;
     uint32_t accent_rgb;
+    bool battery_present;
+    bool battery_charging;
+    int battery_pct;
+    int battery_mv;
     face_launcher_app_t apps[FACE_LAUNCHER_MAX_APPS];
 } face_launcher_t;
 

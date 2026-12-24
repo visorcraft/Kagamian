@@ -359,6 +359,33 @@ void face_hud_page_draw(uint16_t *fb, int screen_w, int screen_h, const face_hud
         face_text_draw_str(fb, w, h, px0 + sx(10, w), sy(24, h), pbuf, 1, acc, 255);
     }
 
+    if (st->battery_present && w >= 720) {
+        const int pct = clampi(st->battery_pct, 0, 100);
+        const uint32_t bcol = st->battery_charging ? CP_CYAN
+                              : (pct >= 50 ? CP_EMERALD : (pct >= 20 ? CP_AMBER : CP_RED));
+        char bbuf[24];
+        snprintf(bbuf, sizeof(bbuf), "%s%d%% %.2fV",
+                 st->battery_charging ? "+" : "",
+                 pct, (double)st->battery_mv / 1000.0);
+        const int bx0 = sx(586, w);
+        const int bx1 = sx(742, w);
+        const int by0 = sy(16, h);
+        const int by1 = sy(48, h);
+        fill_rrect_border(fb, w, h, bx0, by0, bx1, by1, 10,
+                          rgb565(CP_CARD), rgb565(st->battery_charging ? CP_CYAN : CP_BORDER_HI), 1);
+        /* Mini battery icon */
+        const int icx0 = bx0 + sx(10, w);
+        const int icy0 = by0 + sy(9, h);
+        fill_rrect_border(fb, w, h, icx0, icy0, icx0 + 20, icy0 + 14, 2,
+                          rgb565(CP_CARD), rgb565(CP_FG), 1);
+        fill_rect(fb, w, h, icx0 + 20, icy0 + 4, icx0 + 22, icy0 + 10, rgb565(CP_FG));
+        const int fw = (pct * 16 + 50) / 100;
+        if (fw > 0) {
+            fill_rect(fb, w, h, icx0 + 2, icy0 + 2, icx0 + 2 + fw, icy0 + 12, rgb565(bcol));
+        }
+        face_text_draw_str(fb, w, h, icx0 + 28, by0 + sy(8, h), bbuf, 1, bcol, 255);
+    }
+
     if (st->time_str[0] != '\0' && w >= 520) {
         const int tscale = (w >= 640) ? 2 : 1;
         const int tw = face_text_measure_str(st->time_str, tscale);

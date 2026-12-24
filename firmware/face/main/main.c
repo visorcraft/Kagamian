@@ -32,6 +32,8 @@
 #include "driver/ledc.h"
 #include "esp_rom_sys.h"
 #include "audio.h"
+#include "battery.h"
+#include "ext_rtc.h"
 #include "camera.h"
 #include "cmd_dispatch.h"
 #include "display.h"
@@ -528,6 +530,7 @@ static void print_help(void)
     puts("  blink | faces | state | fps");
     puts("  ruview [on|off|sense|stop|status|recal|c6]   Wi-Fi CSI human sensing (M29)");
     puts("  launcher [on|off|status|launch ID]           Kagamian OS app launcher");
+    puts("  battery                                      read battery ADC & RTC retention");
     puts("board commands:");
     puts("  shot          a JPEG of the screen, saved by tools/bin/face-cmd");
     puts("  gpio          state of the backlight and screen-reset pins");
@@ -1279,6 +1282,17 @@ static void handle(char *line)
             else puts("{}");
             free(buf);
         }
+    } else if (strcmp(command, "battery") == 0) {
+        battery_sample_now();
+        battery_info_t bi;
+        battery_get_info(&bi);
+        printf("battery: present=%s voltage_mv=%d instant_mv=%d percent=%d charging=%s raw=%d adc_mv=%d cali=%s rtc_retained=%s boot_epoch=%" PRId64 " ext_rtc=%s(0x%02x) rtc_vlf=%s rtc_epoch=%" PRId64 "\n",
+               bi.present ? "yes" : "no", bi.voltage_mv, bi.instant_mv, bi.percent,
+               bi.charging ? "yes" : "no", bi.raw, bi.adc_mv,
+               bi.cali_ok ? "curve" : "linear",
+               bi.rtc_retained_at_boot ? "yes" : "no", bi.boot_epoch,
+               bi.rtc_chip[0] ? bi.rtc_chip : "none", bi.rtc_addr,
+               bi.rtc_vlf ? "yes" : "no", bi.rtc_epoch);
     } else if (strcmp(command, "launcher") == 0) {
         if (argc > 1 && strcmp(argv[1], "on") == 0) {
             printf("launcher on: %s\n", esp_err_to_name(face_app_launcher_open(true)));
@@ -1487,6 +1501,9 @@ __attribute__((constructor(101))) static void esp32p4_fix_l1_dcache_arbiter(void
 
 void app_main(void)
 {
+    battery_note_boot_rtc();
+    (void)ext_rtc_init_and_sync_system();
+    (void)battery_init();
     cmd_dispatch_init();
 #if CONFIG_IDF_TARGET_ESP32P4
     ESP_LOGI(TAG, "cache arbiter modes: L1D=%u L1I=%u L2=%u (IDFGH-18624 workaround)",

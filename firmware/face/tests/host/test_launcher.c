@@ -517,6 +517,64 @@ static void test_controls_page(void)
     free(fb_b);
 }
 
+static void test_battery_ui(void)
+{
+    const int w = 1024;
+    const int h = 600;
+    const size_t px = (size_t)w * (size_t)h;
+    uint16_t *fb_a = calloc(px, sizeof(uint16_t));
+    uint16_t *fb_b = calloc(px, sizeof(uint16_t));
+    CHECK(fb_a != NULL && fb_b != NULL, "alloc battery ui fbs");
+
+    /* Closed HUD pill stays unchanged when battery_present == false, expands when true. */
+    face_hud_state_t st;
+    memset(&st, 0, sizeof(st));
+    st.open = false;
+    st.net_wifi_connected = true;
+    st.net_wifi_bars = 3;
+    face_rect_t d0 = face_hud_draw(fb_a, w, h, &st);
+    CHECK(d0.valid, "hud closed dirty rect valid");
+
+    st.battery_present = true;
+    st.battery_pct = 84;
+    st.battery_mv = 4020;
+    face_rect_t d1 = face_hud_draw(fb_b, w, h, &st);
+    CHECK(d1.valid && d1.x0 < d0.x0, "battery pill expands hud dirty rect leftward");
+    CHECK(memcmp(fb_a, fb_b, px * sizeof(uint16_t)) != 0, "battery pill changes hud pixels");
+
+    face_hud_result_t r = face_hud_touch(w, h, &st, d1.x0 + 20, 35, true, d1.x0 + 20, 35);
+    CHECK(r.consumed && r.kind == FACE_HUD_ACT_OPEN, "tapping battery pill opens controls");
+
+    /* Controls page header battery pill renders cleanly. */
+    st.open = true;
+    st.battery_present = false;
+    memset(fb_a, 0, px * sizeof(uint16_t));
+    memset(fb_b, 0, px * sizeof(uint16_t));
+    face_hud_page_draw(fb_a, w, h, &st);
+    st.battery_present = true;
+    st.battery_charging = true;
+    face_hud_page_draw(fb_b, w, h, &st);
+    CHECK(memcmp(fb_a, fb_b, px * sizeof(uint16_t)) != 0, "controls header shows battery pill");
+
+    /* Launcher header battery indicator renders cleanly. */
+    face_launcher_t fl;
+    face_launcher_init(&fl);
+    fl.open = true;
+    fl.wifi_connected = true;
+    fl.wifi_bars = 3;
+    memset(fb_a, 0, px * sizeof(uint16_t));
+    memset(fb_b, 0, px * sizeof(uint16_t));
+    face_launcher_draw(&fl, fb_a, w, h);
+    fl.battery_present = true;
+    fl.battery_pct = 72;
+    fl.battery_mv = 3920;
+    face_launcher_draw(&fl, fb_b, w, h);
+    CHECK(memcmp(fb_a, fb_b, px * sizeof(uint16_t)) != 0, "launcher header shows battery");
+
+    free(fb_a);
+    free(fb_b);
+}
+
 int main(void)
 {
     printf("sizeof(face_launcher_t) = %zu bytes\n", sizeof(face_launcher_t));
@@ -526,6 +584,7 @@ int main(void)
     test_paging_touch_json_draw();
     test_hud_launcher_pill();
     test_controls_page();
+    test_battery_ui();
     printf("test_launcher: %d checks, %d failed\n", g_checks, g_failed);
     return (g_failed == 0) ? 0 : 1;
 }

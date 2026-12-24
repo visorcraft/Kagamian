@@ -336,6 +336,7 @@ static void draw_str_surf(hud_surf_t *s, int x, int y, const char *str, int scal
 }
 
 typedef struct {
+    int bx0, by0, bx1, by1;       /* closed battery pill (left of launcher pill when present) */
     int ax0, ay0, ax1, ay1;       /* closed launcher pill (left of Wi-Fi pill) */
     int wx0, wy0, wx1, wy1;       /* closed network pill (left of gear pill) */
     int px0, py0, px1, py1;       /* closed gear pill */
@@ -376,6 +377,10 @@ static void compute_layout(int sw, int sh, hud_layout_t *l)
     l->ax0 = l->ax1 - 56;
     l->ay0 = 14;
     l->ay1 = 56;
+    l->bx1 = l->ax0 - 8;
+    l->bx0 = l->bx1 - 72;
+    l->by0 = 14;
+    l->by1 = 56;
 
     /* Open centered card (680 x 452 on 1024x600) */
     int cw = (sw >= 720) ? 680 : (sw - 24);
@@ -474,7 +479,8 @@ static face_rect_t hud_dirty_rect(int screen_w, int screen_h, const face_hud_sta
 {
     face_rect_t dirty = { 0, 0, 0, 0, false };
     if (!st->open) {
-        dirty.x0 = clampi(l->ax0 - 2, 0, screen_w);
+        const int left_edge = st->battery_present ? l->bx0 : l->ax0;
+        dirty.x0 = clampi(left_edge - 2, 0, screen_w);
         dirty.y0 = clampi(l->py0 - 2, 0, screen_h);
         dirty.x1 = clampi(l->px1 + 2, dirty.x0, screen_w);
         dirty.y1 = clampi(l->py1 + 2, dirty.y0, screen_h);
@@ -514,6 +520,30 @@ static void render_hud_to_surf(hud_surf_t *s, const face_hud_state_t *st, const 
     const uint32_t acc = st->accent_rgb ? st->accent_rgb : 0x38BDF8u;
 
     if (!st->open) {
+        /* Subtle top-right battery pill (only shown when a battery is detected). */
+        if (st->battery_present) {
+            const int pct = clampi(st->battery_pct, 0, 100);
+            const uint32_t bcol = st->battery_charging ? 0x38BDF8u
+                                  : (pct >= 50 ? 0x22C55Eu : (pct >= 20 ? 0xF59E0Bu : 0xEF4444u));
+            fill_rrect_surf(s, l->bx0, l->by0, l->bx1, l->by1, 14,
+                            bg, 165, st->battery_charging ? 0x38BDF8u : bd, 155, 2);
+            /* Compact battery body + terminal nub */
+            const int icx0 = l->bx0 + 9;
+            const int icy0 = l->by0 + 14;
+            fill_rrect_surf(s, icx0, icy0, icx0 + 20, icy0 + 14, 2,
+                            bg, 220, fg, 220, 1);
+            fill_rrect_surf(s, icx0 + 20, icy0 + 4, icx0 + 22, icy0 + 10, 1,
+                            fg, 220, fg, 0, 0);
+            const int fw = (pct * 16 + 50) / 100;
+            if (fw > 0) {
+                fill_rrect_surf(s, icx0 + 2, icy0 + 2, icx0 + 2 + fw, icy0 + 12, 1,
+                                bcol, 245, bcol, 0, 0);
+            }
+            char bpbuf[8];
+            snprintf(bpbuf, sizeof(bpbuf), "%d%%", pct);
+            draw_str_surf(s, l->bx0 + 34, l->by0 + 13, bpbuf, 1, fg, 245);
+        }
+
         /* Subtle top-right launcher pill: 3x3 app grid, left of the Wi-Fi pill. */
         fill_rrect_surf(s, l->ax0, l->ay0, l->ax1, l->ay1, 14,
                         bg, 165, bd, 155, 2);
@@ -745,6 +775,10 @@ static bool hud_state_eq(const face_hud_state_t *a, const face_hud_state_t *b)
         a->fg_rgb != b->fg_rgb ||
         a->accent_rgb != b->accent_rgb ||
         a->host_connected != b->host_connected ||
+        a->battery_present != b->battery_present ||
+        a->battery_charging != b->battery_charging ||
+        a->battery_pct != b->battery_pct ||
+        a->battery_mv != b->battery_mv ||
         strcmp(a->time_str, b->time_str) != 0 ||
         strcmp(a->status_str, b->status_str) != 0) {
         return false;
@@ -955,6 +989,12 @@ face_hud_result_t face_hud_touch(int screen_w, int screen_h, const face_hud_stat
     compute_layout(screen_w, screen_h, &l);
 
     if (!st->open) {
+        if (st->battery_present && is_new &&
+            x >= l.bx0 - 4 && x <= l.bx1 + 4 && y >= l.by0 - 12 && y <= l.by1 + 12) {
+            res.kind = FACE_HUD_ACT_OPEN;
+            res.consumed = true;
+            return res;
+        }
         if (is_new && x >= l.ax0 && x <= l.ax1 &&
             y >= l.ay0 && y <= l.ay1) {
             res.kind = FACE_HUD_ACT_LAUNCHER;

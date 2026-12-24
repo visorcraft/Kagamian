@@ -14,6 +14,7 @@
 #include <sys/socket.h>
 
 #include "audio.h"
+#include "battery.h"
 #include "camera.h"
 #include "cmd_dispatch.h"
 #include "display.h"
@@ -24,6 +25,7 @@
 #include "esp_ota_ops.h"
 #include "esp_partition.h"
 #include "esp_timer.h"
+#include "ext_rtc.h"
 #include "face_app.h"
 #include "face_pack.h"
 #include "face_proto.h"
@@ -1277,6 +1279,46 @@ static esp_err_t pack_reset_handler(httpd_req_t *req)
 
 /* ---- Clock, Stream redirect, Mirror & Settings (strict typed decoders) ---- */
 
+static esp_err_t battery_get_handler(httpd_req_t *req)
+{
+    if (!net_http_check_auth(req)) return net_http_send_unauthorized(req);
+    battery_sample_now();
+    ext_rtc_info_t rinfo;
+    ext_rtc_get_info(&rinfo);
+    if (rinfo.present) {
+        (void)ext_rtc_read_epoch(NULL, NULL);
+    }
+    battery_info_t bi;
+    battery_get_info(&bi);
+    char resp[512];
+    snprintf(resp, sizeof(resp),
+             "{\"ok\":true,\"present\":%s,\"voltage_mv\":%d,\"instant_mv\":%d,\"percent\":%d"
+             ",\"charging\":%s,\"raw\":%d,\"adc_mv\":%d,\"cali\":%s"
+             ",\"rtc_retained\":%s,\"boot_epoch\":%" PRId64
+             ",\"rtc\":{\"present\":%s,\"chip\":\"%s\",\"addr\":\"0x%02x\""
+             ",\"vlf\":%s,\"epoch\":%" PRId64 "}}\n",
+             bi.present ? "true" : "false", bi.voltage_mv, bi.instant_mv, bi.percent,
+             bi.charging ? "true" : "false", bi.raw, bi.adc_mv,
+             bi.cali_ok ? "true" : "false",
+             bi.rtc_retained_at_boot ? "true" : "false", bi.boot_epoch,
+             bi.rtc_present ? "true" : "false",
+             bi.rtc_chip[0] ? bi.rtc_chip : "none",
+             bi.rtc_addr,
+             bi.rtc_vlf ? "true" : "false",
+             bi.rtc_epoch);
+    httpd_resp_set_type(req, "application/json");
+    return httpd_resp_sendstr(req, resp);
+}
+
+static esp_err_t i2c_get_handler(httpd_req_t *req)
+{
+    if (!net_http_check_auth(req)) return net_http_send_unauthorized(req);
+    char resp[640];
+    (void)ext_rtc_i2c_scan_json(resp, sizeof(resp));
+    httpd_resp_set_type(req, "application/json");
+    return httpd_resp_sendstr(req, resp);
+}
+
 static esp_err_t clock_get_handler(httpd_req_t *req)
 {
     if (!net_http_check_auth(req)) return net_http_send_unauthorized(req);
@@ -1735,7 +1777,7 @@ esp_err_t net_http_start(void)
     cfg.core_id = 0;
     cfg.stack_size = 12288;
     cfg.max_open_sockets = 8;
-    cfg.max_uri_handlers = 84;
+    cfg.max_uri_handlers = 92;
     cfg.lru_purge_enable = true;
     cfg.recv_wait_timeout = 15;
     cfg.send_wait_timeout = 15;
@@ -1783,6 +1825,8 @@ esp_err_t net_http_start(void)
         { .uri = "/api/mic/stop",    .method = HTTP_POST,   .handler = mic_stop_handler },
         { .uri = "/api/speak",       .method = HTTP_POST,   .handler = speak_post_handler },
         { .uri = "/api/speak/stop",  .method = HTTP_POST,   .handler = speak_stop_handler },
+        { .uri = "/api/battery",     .method = HTTP_GET,    .handler = battery_get_handler },
+        { .uri = "/api/i2c",         .method = HTTP_GET,    .handler = i2c_get_handler },
         { .uri = "/api/clock",       .method = HTTP_GET,    .handler = clock_get_handler },
         { .uri = "/api/clock",       .method = HTTP_POST,   .handler = clock_post_handler },
         { .uri = "/api/settings",    .method = HTTP_GET,    .handler = settings_get_handler },

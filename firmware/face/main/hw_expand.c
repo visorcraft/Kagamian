@@ -104,10 +104,11 @@
  *   - 39..44: MicroSD SDMMC Slot 0 (D0..D3=39..42, CLK=43, CMD=44)
  *   - 45:     MicroSD power control (SD_PWRn via default R231)
  *   - 49..52: Ethernet RMII/PHY (TX_EN=49, RMII_CLK=50, PHY_RST=51, MDIO=52)
+ *   - 53:     Battery voltage monitor ADC (ADC2_CHANNEL_4)
  *   - 54:     ESP32-C6 reset (active-high)
  *
  * Safe header-J1 GPIOs permitted by this mask:
- *   2..6, 21..22, 26, 36..38, 46..47, 53.
+ *   2..6, 21..22, 26, 36..38, 46..47.
  * ========================================================================= */
 #define GPIO_BIT(n) (1ULL << (n))
 
@@ -131,7 +132,9 @@ static const uint64_t k_reserved_gpio_mask =
     GPIO_BIT(49) | GPIO_BIT(50) | GPIO_BIT(51) | GPIO_BIT(52) |
     /* MicroSD SDMMC Slot 0 + SD_PWRn (GPIO45 via default R231) */
     GPIO_BIT(39) | GPIO_BIT(40) | GPIO_BIT(41) | GPIO_BIT(42) | GPIO_BIT(43) | GPIO_BIT(44) |
-    GPIO_BIT(45);
+    GPIO_BIT(45) |
+    /* Battery ADC2_CHANNEL_4 */
+    GPIO_BIT(53);
 
 /* ---- WS2812 composite RMT encoder (bytes_encoder + copy_encoder reset) ---- */
 typedef struct {

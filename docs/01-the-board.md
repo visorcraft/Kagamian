@@ -75,13 +75,14 @@ link at the bottom). Useful when writing drivers for these parts.
 
 | Function | Pins |
 | --- | --- |
-| I2C bus (codec, port expander) | SCL GPIO8, SDA GPIO7 |
+| I2C bus (codec, touch, RTC) | SCL GPIO8, SDA GPIO7 (live scan: `0x14`, `0x18` ES8311, `0x32` Epson RX8025T RTC, `0x36`, `0x5d` GT911) |
 | Audio (I2S) | clock GPIO12, master clock GPIO13, left/right clock GPIO10, data to codec GPIO9, **data from codec GPIO48** on this board (the public board support package names GPIO11). GPIO39 to GPIO48 sit on the `VDD_IO_5` power rail fed by internal **`LDO_VO4` (channel 4, 3300 mV)**, which must be enabled in software. Verified against the board's original factory firmware (`p470v3`) and tested on this board on 2026-12-21. |
 | Speaker amplifier on/off | **GPIO11** on this board (the public board support package names GPIO53). Verified against the factory firmware and confirmed audible on this board on 2026-12-21. |
 | Wireless module (ESP32-C6 over SDIO) | Slot 1, 4-bit, 40 MHz: CLK GPIO18, CMD GPIO19, D0 GPIO14, D1 GPIO15, D2 GPIO16, D3 GPIO17, reset GPIO54 (**`CONFIG_ESP_HOSTED_SDIO_RESET_ACTIVE_HIGH=y`**, pulsing `1 -> 0 -> 1` so GPIO54 stays high to let the C6 run). |
 | Screen backlight and reset (7-inch 1024 x 600) | **backlight GPIO23, reset GPIO27** on this board. The board support package and the kit's guide name GPIO26, which does nothing here (see "The screen" below). |
 | MicroSD card | data GPIO39 to GPIO42, command GPIO44, clock GPIO43 |
 | Fast USB connector | D+ GPIO20, D- GPIO19 |
+| Battery ADC & power | `GPIO53` (`ADC2_CH4`, `12-bit`, `ADC_ATTEN_DB_12`) via `68 kΩ / 100 kΩ` (`1.68×`) divider; onboard IP5306 boosts 1S LiPo to `VOUT-BAT` (5 V). Verified live unplugged on battery (`2026-12-24`). |
 | Screen and camera | Through their own MIPI connectors, not through ordinary pins |
 
 ## The screen: a JD9165 panel that needs more than the public software gives it
@@ -162,7 +163,9 @@ The screen, tested on 2026-12-21 in the afternoon with the face firmware
 - **MicroSD storage** (SDMMC slot 0, 4-bit, `GPIO39–44`) shares internal `LDO_VO4` (channel 4, 3300 mV) with the ES8311 microphone (`GPIO48`) through `board_ensure_ldo4_3v3()` in `firmware/face/main/sd_storage.c` (`format_if_mount_failed = false`). Without a card inserted, boot and `sd status` cleanly report `mounted: false` with zero errors while HTTP `/api/mic` continues working. (Card-inserted read/write testing awaits a physical MicroSD card.)
 - **Touch screen (GT911)** uses the non-deprecated `esp_lcd_touch_get_data()` API and emits `touch`, `touch_hold` (`>= 700 ms`), and `touch_up` events to TCP/WebSocket listeners. Note that `bsp_touch_new()` in `espressif/esp32_p4_function_ev_board` 5.2.4 hardcodes `.mirror_x = 1, .mirror_y = 1` for the upside-down EK79007 panel; this board's JD9165 panel is mounted right-way-up, so firmware disables mirroring (`mirror_x=0, mirror_y=0, swap_xy=0`) and auto-scales raw coordinates using the GT911 output-range registers (`0x8048..0x804B`). Real-finger touches were verified on 2026-12-21 (`touches: 8` during press-and-hold testing); confirm directionality by eye after the un-mirror + gaze-tracking update.
 
-Remaining physically unplugged / deferred hardware items: RJ45 Ethernet cable link test, physical MicroSD card read/write test, CMOS battery cold power-off test, and intentionally deferred Bluetooth (through the ESP32-C6) and deep-sleep modes.
+Remaining physically unplugged / deferred hardware items: RJ45 Ethernet cable link test, physical MicroSD card read/write test, full cold power-off (both USB and LiPo disconnected) to verify CR1220 coin-cell holdover on boot, and intentionally deferred Bluetooth (through the ESP32-C6) and deep-sleep modes.
+
+- **LiPo Battery, IP5306 Power & Coin-Cell RTC (`RX8025T`):** Verified live on `2026-12-24` with USB-C disconnected (`/dev/ttyACM0` absent): the board runs purely on battery at `59–60 fps` (`25,257 KB` free PSRAM) via the onboard IP5306. `GPIO53` (`ADC2_CH4`, `68 kΩ / 100 kΩ` divider, curve-fitting calibration) reads `4.20–4.22 V` (`100%`, `charging: true`) on USB and `3.95–4.03 V` (`75–85%`, `charging: false`) on battery with smoothed monotonic `%` filtering (`battery.c`). On the shared `GPIO7`/`GPIO8` I²C bus, `ext_rtc.c` auto-detected an **Epson `RX8025T` at `0x32`**, cleared `VLF` on SNTP sync, and ticked UTC seconds continuously (`vlf: false`). `CONFIG_ESP_VBAT_INIT_AUTO` stays OFF so primary CR1220 coin cells are never charged.
 
 ## Notes from the official guide that affect software
 

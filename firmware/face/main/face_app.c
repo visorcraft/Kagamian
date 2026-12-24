@@ -17,6 +17,7 @@
 #include <time.h>
 
 #include "audio.h"
+#include "battery.h"
 #include "bsp/touch.h"
 #include "camera.h"
 #include "display.h"
@@ -125,7 +126,7 @@ static int64_t s_hud_last_touch_us;
 static face_rect_t s_hud_dirty[2];
 static bool s_hud_was_open[2];
 static bool s_hud_pill_drawn[2];
-static uint8_t s_hud_pill_net_sig[2];
+static uint32_t s_hud_pill_net_sig[2];
 static face_rect_t s_hud_pill_dirty[2];
 static int s_volume_pref = AUDIO_DEFAULT_VOLUME;
 
@@ -718,6 +719,12 @@ static void fill_hud_state_locked(face_hud_state_t *out)
     out->from_launcher = s_return_to_launcher;
     out->free_psram_kb = (uint32_t)(heap_caps_get_free_size(MALLOC_CAP_SPIRAM) / 1024u);
     out->free_internal_kb = (uint32_t)(heap_caps_get_free_size(MALLOC_CAP_INTERNAL) / 1024u);
+    battery_info_t bi;
+    battery_get_cached(&bi);
+    out->battery_present = bi.present;
+    out->battery_charging = bi.charging;
+    out->battery_pct = bi.percent;
+    out->battery_mv = bi.voltage_mv;
     const esp_app_desc_t *desc = esp_app_get_description();
     if (desc != NULL) {
         snprintf(out->fw_version, sizeof(out->fw_version), "%s", desc->version);
@@ -1974,6 +1981,14 @@ static bool run_periodic_housekeeping(int64_t now, bool allow_timeout)
     }
     s_last_clock_check_us = now;
 
+    /* Refresh battery ADC reading every ~5 s (cached for Core 1). */
+    static int64_t s_last_bat_poll_us;
+    if ((now - s_last_bat_poll_us) >= 5000000LL) {
+        s_last_bat_poll_us = now;
+        battery_info_t bi;
+        battery_get_info(&bi);
+    }
+
     if (allow_timeout && s_screen_timeout_s > 0u && !s_ota_active && !is_media_active() &&
         (current_priv_mask() & 0x03u) == 0u &&
         (now - get_last_activity_us()) >= (int64_t)s_screen_timeout_s * 1000000LL) {
@@ -3160,11 +3175,14 @@ static void render_task(void *argument)
                 face_hud_sprite_free(&s_hud_sprite);
                 ppa_argb_free(&s_hud_ppa);
             }
-            const uint8_t cur_net_sig = (uint8_t)(
+            const uint32_t cur_net_sig = (uint32_t)(
                 ((hst.net_eth_connected ? 1u : 0u) << 3) |
                 ((hst.net_wifi_connected ? 1u : 0u) << 2) |
-                ((uint8_t)hst.net_wifi_bars & 3u) |
-                ((hst.host_connected ? 1u : 0u) << 4));
+                ((uint32_t)hst.net_wifi_bars & 3u) |
+                ((hst.host_connected ? 1u : 0u) << 4) |
+                ((hst.battery_present ? 1u : 0u) << 5) |
+                ((hst.battery_charging ? 1u : 0u) << 6) |
+                ((uint32_t)(hst.battery_pct < 0 ? 0 : (hst.battery_pct > 100 ? 100 : hst.battery_pct)) << 8));
             if (s_hud_pill_drawn[back_idx] && s_hud_pill_net_sig[back_idx] != cur_net_sig) {
                 if (s_hud_pill_dirty[back_idx].valid) {
                     const face_rect_t pd = s_hud_pill_dirty[back_idx];
@@ -3736,26 +3754,21 @@ void face_app_poke(int x, int y)
             return;
         }
     }
+    if (!s_ota_active && handle_prompt_touch(x, y, true)) {
+        return;
+    }
     if (!s_ota_active && !is_media_active()) {
         face_hud_state_t hst;
-        bool hud_was_open = false;
         xSemaphoreTake(s_engine_lock, portMAX_DELAY);
-        hud_was_open = s_hud_open;
-        if (hud_was_open) {
-            fill_hud_state_locked(&hst);
-        }
+        fill_hud_state_locked(&hst);
         xSemaphoreGive(s_engine_lock);
-        if (hud_was_open) {
-            const face_hud_result_t hres = face_hud_page_touch(display_width(), display_height(),
-                                                               &hst, x, y, true, x, y);
-            if (hres.consumed) {
-                apply_hud_action(&hres, false);
-                return;
-            }
+        const face_hud_result_t hres = hst.open
+            ? face_hud_page_touch(display_width(), display_height(), &hst, x, y, true, x, y)
+            : face_hud_touch(display_width(), display_height(), &hst, x, y, true, x, y);
+        if (hres.consumed) {
+            apply_hud_action(&hres, false);
+            return;
         }
-    }
-    if (handle_prompt_touch(x, y, true)) {
-        return;
     }
     react_to_touch(x, y, true, true);
 }
@@ -6161,6 +6174,12 @@ static void sync_launcher_runtime_locked(void)
     s_launcher.wifi_connected = s_net_wifi_connected;
     s_launcher.eth_connected = s_net_eth_connected;
     s_launcher.wifi_bars = s_net_wifi_bars;
+    battery_info_t bi;
+    battery_get_cached(&bi);
+    s_launcher.battery_present = bi.present;
+    s_launcher.battery_charging = bi.charging;
+    s_launcher.battery_pct = bi.percent;
+    s_launcher.battery_mv = bi.voltage_mv;
 
     net_voice_stats_t vs;
     memset(&vs, 0, sizeof(vs));

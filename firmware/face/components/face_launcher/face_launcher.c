@@ -886,6 +886,25 @@ void face_launcher_draw(const face_launcher_t *fl, uint16_t *fb, int w, int h)
         face_text_draw_str(fb, w, h, 470, 24, "OFF", 1, 0xEF4444u, 255);
     }
 
+    if (fl->battery_present) {
+        const int pct = clampi(fl->battery_pct, 0, 100);
+        const uint32_t bcol = fl->battery_charging ? 0x38BDF8u
+                              : (pct >= 50 ? 0x22C55Eu : (pct >= 20 ? 0xF59E0Bu : 0xEF4444u));
+        const int bx = 524;
+        fill_rrect_border(fb, w, h, bx, 23, bx + 24, 39, 3,
+                          rgb_to_565(0x0B1220u), rgb_to_565(fg), 1);
+        fill_rect(fb, w, h, bx + 24, 27, bx + 27, 35, rgb_to_565(fg));
+        const int fw = (pct * 20 + 50) / 100;
+        if (fw > 0) {
+            fill_rrect(fb, w, h, bx + 2, 25, bx + 2 + fw, 37, 1, rgb_to_565(bcol));
+        }
+        char bbuf[24];
+        snprintf(bbuf, sizeof(bbuf), "%s%d%% %.2fV",
+                 fl->battery_charging ? "+" : "",
+                 pct, (double)fl->battery_mv / 1000.0);
+        face_text_draw_str(fb, w, h, bx + 34, 23, bbuf, 1, bcol, 255);
+    }
+
     fill_rrect(fb, w, h, c.close_x0, c.close_y0, c.close_x1, c.close_y1, 12,
                rgb_to_565(0x3F1D24u));
     draw_centered_str(fb, w, h, c.close_x0, c.close_x1, c.close_y0 + 11, "CLOSE", 1, 0xFECACAu);

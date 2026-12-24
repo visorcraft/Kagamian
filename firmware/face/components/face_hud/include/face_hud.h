@@ -45,6 +45,10 @@ typedef struct {
     uint32_t free_psram_kb;
     uint32_t free_internal_kb;
     char fw_version[32];
+    bool battery_present;
+    bool battery_charging;
+    int battery_pct;      /* 0..100 */
+    int battery_mv;       /* e.g. 4020 */
 } face_hud_state_t;
 
 /* Map Wi-Fi RSSI (dBm) to 1..3 signal bars (0 when disconnected). */

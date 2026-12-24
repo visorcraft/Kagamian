@@ -28,6 +28,7 @@
 #include "esp_system.h"
 #include "esp_timer.h"
 #include "esp_wifi.h"
+#include "ext_rtc.h"
 #include "face_app.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/event_groups.h"
@@ -68,6 +69,8 @@ static char s_wifi_ssid[33];
 static char s_saved_ssid[33];
 static esp_timer_handle_t s_reconnect_timer;
 static bool s_rssi_task_started;
+static volatile int64_t s_pending_rtc_sync_epoch;
+static bool s_rtc_synced_once;
 
 static bool s_eth_started;
 static volatile bool s_eth_link_up;
@@ -546,11 +549,27 @@ static void refresh_wifi_ap_cache(void)
 static void net_rssi_task(void *arg)
 {
     (void)arg;
+    int ticks = 0;
     for (;;) {
-        vTaskDelay(pdMS_TO_TICKS(10000));
-        if (s_wifi_connected) {
-            refresh_wifi_ap_cache();
-            push_net_status_to_face();
+        vTaskDelay(pdMS_TO_TICKS(1000));
+        int64_t pending = s_pending_rtc_sync_epoch;
+        if (pending > 1700000000LL) {
+            s_pending_rtc_sync_epoch = 0;
+            if (ext_rtc_write_epoch(pending) == ESP_OK) {
+                s_rtc_synced_once = true;
+            }
+        } else if (!s_rtc_synced_once) {
+            const int64_t now = (int64_t)time(NULL);
+            if (now > 1700000000LL && ext_rtc_write_epoch(now) == ESP_OK) {
+                s_rtc_synced_once = true;
+            }
+        }
+        if (++ticks >= 10) {
+            ticks = 0;
+            if (s_wifi_connected) {
+                refresh_wifi_ap_cache();
+                push_net_status_to_face();
+            }
         }
     }
 }
@@ -798,10 +817,18 @@ esp_err_t net_clock_set(const net_clock_cfg_t *cfg, bool save_nvs)
     return ESP_OK;
 }
 
+static void on_sntp_time_sync(struct timeval *tv)
+{
+    if (tv != NULL && tv->tv_sec > 1700000000LL) {
+        s_pending_rtc_sync_epoch = (int64_t)tv->tv_sec;
+    }
+}
+
 static void net_start_sntp(void)
 {
     if (s_sntp_started) return;
     esp_sntp_config_t cfg = ESP_NETIF_SNTP_DEFAULT_CONFIG("pool.ntp.org");
+    cfg.sync_cb = on_sntp_time_sync;
     if (esp_netif_sntp_init(&cfg) == ESP_OK) {
         s_sntp_started = true;
         ESP_LOGI(TAG, "SNTP time sync started (tz=%s)", s_clock_cfg.tz);
@@ -1262,7 +1289,7 @@ esp_err_t net_init_and_autoconnect(void)
     init_ethernet();
     push_net_status_to_face();
     if (!s_rssi_task_started) {
-        if (xTaskCreatePinnedToCoreWithCaps(net_rssi_task, "net_rssi", 3072, NULL,
+        if (xTaskCreatePinnedToCoreWithCaps(net_rssi_task, "net_rssi", 4096, NULL,
                                             2, NULL, 0, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT) == pdPASS) {
             s_rssi_task_started = true;
         } else {

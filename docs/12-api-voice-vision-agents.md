@@ -71,6 +71,8 @@ active clients cleanly.
 | `POST` | `/api/settings` | Strict typed patch (`brightness` `5..100`, `volume` `0..100`, `timeout_s` `0..86400`, `sound`, `hud`, `sleep`, `wake`); persists to NVS `face_prefs` |
 | `GET` | `/api/clock` | Read SNTP sync status, local time, POSIX `tz`, overlay flag, and night-dim schedule |
 | `POST` | `/api/clock` | Strict typed patch (`tz`, `overlay`, `night_enabled`, `night_start`, `night_end`, `night_brightness`); persists to NVS `face_clock` |
+| `GET` | `/api/battery` | Force a fresh `GPIO53` (`ADC2_CH4`) sample and return `present`, smoothed `voltage_mv`, `instant_mv`, monotonic `percent`, `charging`, `raw`, `adc_mv`, `cali`, `rtc_retained`, `boot_epoch`, and external `rtc` (`present`, `chip`, `addr`, `vlf`, `epoch`) |
+| `GET` | `/api/i2c` | Scan shared onboard I²C bus (`GPIO7`/`GPIO8`, `0x03..0x77`) and report detected addresses plus external RTC status (`chip`, `addr`, `vlf`, `synced_boot`, `epoch`) |
 
 ### Camera Hub, Mirror Mode & Anonymous Vision (M17)
 
@@ -255,7 +257,12 @@ the same pure-C99 parser in
 | Voice & Agents | `voice`, `activity`, `perform`, `personality` (`profile`), `agents` (`release`) | `voice`, `profile [NAME]`, `agents [clear]`, `activity STATE [SRC] [PRIO]` |
 | Stream & Cards | `prompt`, `widget`, `display_stream` (`display`) | `prompt ...`, `widget ...`, `display` |
 | Mind, Canvas & Desk (USB) | REST `/api/mind*`, `/api/canvas*`, `/api/desk/look`, `/api/synth*`, `/api/sense`, `/api/world`, `/api/scrapbook*`, `/api/hw*`, `/api/ruview*`, `/api/ota/c6`, `/api/launcher*` | `mind [clear]`, `canvas [draw\|clear]`, `synth [MOTIF\|ambient NAME [MS]\|stop]`, `sense [room_sync\|acoustic\|gestures\|palm on\|off]`, `world [on\|off\|scene NAME\|idle sleep\|world]`, `scrapbook [pin\|show\|clear\|delete ID\|all]`, `hw [env]`, `ruview [on\|off\|sense\|stop\|3d\|2d\|recal\|c6]`, `launcher [on\|off\|status\|launch ID]` |
-| System & Net | `stats` (`fps`, `info`), `eth`, `clock` (`time`), `sd`, `ota`, `ping`, `restart`, `auth` | `stats`, `eth`, `clock`, `sd [ACTION]`, `ota`, `auth [set TOK\|clear]` |
+| System & Net | `stats` (`fps`, `info`), `eth`, `clock` (`time`), `sd`, `ota`, `ping`, `restart`, `auth` | `stats`, `eth`, `clock`, `battery`, `sd [ACTION]`, `ota`, `auth [set TOK\|clear]` |
+
+> **`/api/info` battery & RTC fields:** `battery` includes `present`, smoothed
+> `voltage_mv`, `instant_mv`, monotonic `percent`, `charging`, `raw`, `adc_mv`,
+> and `cali`. `clock` includes `rtc_retained`, `boot_epoch`, `rtc_present`,
+> `rtc_chip`, `rtc_vlf`, and `rtc_epoch`.
 
 ### Unsolicited Events (TCP `:5555` & WebSocket `/ws`)
 

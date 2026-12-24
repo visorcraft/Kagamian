@@ -10,6 +10,7 @@
 #include <string.h>
 
 #include "audio.h"
+#include "battery.h"
 #include "camera.h"
 #include "display.h"
 #include "display_stream.h"
@@ -179,6 +180,8 @@ static char *handle_stats(const face_cmd_t *cmd)
         free(widget_json);
         return NULL;
     }
+    battery_info_t bi;
+    battery_get_info(&bi);
     char esc_tz[96];
     face_proto_json_escape(esc_tz, sizeof(esc_tz), ni.tz);
     const size_t w = face_proto_prefix(buf, stats_cap, cmd, true);
@@ -192,6 +195,7 @@ static char *handle_stats(const face_cmd_t *cmd)
              ",\"mind_active\":%s,\"canvas_active\":%s,\"world_active\":%s,\"synth_active\":%s"
              ",\"ruview_active\":%s,\"ruview_sensing\":%s,\"c6_csi_ready\":%s"
              ",\"launcher_open\":%s,\"os_host_connected\":%s"
+             ",\"battery\":{\"present\":%s,\"voltage_mv\":%d,\"instant_mv\":%d,\"percent\":%d,\"charging\":%s,\"raw\":%d,\"adc_mv\":%d,\"cali\":%s}"
              ",\"scrapbook\":{\"showing\":%s,\"count\":%d,\"current_idx\":%d}"
              ",\"sense\":{\"room_sync\":%s,\"acoustic\":%s,\"gestures\":%s,\"auto_pause_on_palm\":%s}"
              ",\"hw\":{\"servo\":%s,\"aura\":%s,\"env\":%s}"
@@ -208,7 +212,7 @@ static char *handle_stats(const face_cmd_t *cmd)
              ",\"wifi\":{\"connected\":%s,\"ssid\":\"%s\",\"ip\":\"%s\",\"rssi\":%d"
              ",\"channel\":%d,\"hostname\":\"%s\"}"
              ",\"ethernet\":{\"started\":%s,\"link_up\":%s,\"connected\":%s,\"ip\":\"%s\",\"speed_mbps\":%d,\"full_duplex\":%s}"
-             ",\"clock\":{\"synced\":%s,\"time\":\"%s\",\"tz\":\"%s\",\"overlay\":%s,\"night_enabled\":%s,\"night_start\":%d,\"night_end\":%d,\"night_brightness\":%d}"
+             ",\"clock\":{\"synced\":%s,\"time\":\"%s\",\"tz\":\"%s\",\"overlay\":%s,\"night_enabled\":%s,\"night_start\":%d,\"night_end\":%d,\"night_brightness\":%d,\"rtc_retained\":%s,\"boot_epoch\":%" PRId64 ",\"rtc_present\":%s,\"rtc_chip\":\"%s\",\"rtc_vlf\":%s,\"rtc_epoch\":%" PRId64 "}"
              ",\"clients\":{\"tcp\":%d,\"ws\":%d}}\n",
              st.fps, st.shown, st.draw_us, st.max_draw_us, st.show_us,
              free_int_kb, free_psram_kb, uptime_s, st.touches, esc_mood, esc_show,
@@ -228,6 +232,9 @@ static char *handle_stats(const face_cmd_t *cmd)
              ruview_bridge_is_c6_ready() ? "true" : "false",
              face_app_launcher_is_open() ? "true" : "false",
              face_app_os_host_connected() ? "true" : "false",
+             bi.present ? "true" : "false", bi.voltage_mv, bi.instant_mv, bi.percent,
+             bi.charging ? "true" : "false", bi.raw, bi.adc_mv,
+             bi.cali_ok ? "true" : "false",
              sb_show ? "true" : "false", scrapbook_count(), sb_idx,
              s_rsync ? "true" : "false", s_acous ? "true" : "false",
              s_gest ? "true" : "false", s_palm ? "true" : "false",
@@ -260,6 +267,11 @@ static char *handle_stats(const face_cmd_t *cmd)
              ni.time_synced ? "true" : "false", ni.time_str, esc_tz,
              ni.clock_overlay ? "true" : "false", ni.night_enabled ? "true" : "false",
              ni.night_start, ni.night_end, ni.night_brightness,
+             bi.rtc_retained_at_boot ? "true" : "false", bi.boot_epoch,
+             bi.rtc_present ? "true" : "false",
+             bi.rtc_chip[0] ? bi.rtc_chip : "none",
+             bi.rtc_vlf ? "true" : "false",
+             bi.rtc_epoch,
              ni.tcp_clients, ni.ws_clients);
     free(agent_json);
     free(prompt_json);

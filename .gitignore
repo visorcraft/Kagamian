@@ -1,0 +1,29 @@
+# Build output and generated settings of the firmware projects
+firmware/*/build/
+firmware/*/sdkconfig
+firmware/*/sdkconfig.old
+firmware/*/managed_components/
+
+# The original self-test project lived at the root until 2026-12-21
+build/
+sdkconfig
+sdkconfig.old
+
+# Editor files
+*.swp
+.idea/
+.vscode/
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Local coding-agent guidance (machine-specific)
+AGENTS.md
+
+# Local device flash backup (contains board-specific dump/logs)
+board-backup/
+
+# Host C tool build outputs
+tools/bin/
+tools/c/*.o

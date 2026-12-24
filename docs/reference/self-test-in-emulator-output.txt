@@ -1,0 +1,107 @@
+# Output of this project's self-test running in the EMULATOR (esp-emu 1.6.0),
+# captured on 2026-12-21. The same firmware image as reference/self-test-output.txt.
+#
+# Produced with:
+#   tools/esp-env.sh idf.py build merge-bin
+#   esp-emu --chip esp32p4 --firmware build/merged-binary.bin --psram-size 32M \
+#          --timeout 25s --exit-on "BOARD SELF-TEST: PASSED"
+#
+# Differences from the real board, all expected in an emulator:
+#   built-in code   ESP-ROM:esp32p4-eco5-20250430   (board: eco7-20260109)
+#   chip revision   v3.1                            (board: v3.2)
+#   MAC address     24:0a:c4:00:00:01               (board: <board-mac>)
+#   flash chip      gd                              (board: boya)
+#
+ESP-ROM:esp32p4-eco5-20250430
+Build:Apr 30 2025
+rst:0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPI mode:DIO, clock div:1
+load:0x4ffb60d0,len:0x147c
+load:0x4ffab2c0,len:0xf24
+load:0x4ffadfc0,len:0x36c8
+entry 0x4ffab2ca
+I (6) boot: ESP-IDF v6.1.1 2nd stage bootloader
+I (6) boot: compile time Dec 21 2026 11:23:58
+I (6) boot: chip revision: v3.1
+I (6) boot.esp32p4: SPI Speed      : 80MHz
+I (6) boot.esp32p4: SPI Mode       : DIO
+I (6) boot.esp32p4: SPI Flash Size : 16MB
+I (6) boot: Partition Table:
+I (6) boot: ## Label            Usage          Type ST Offset   Length
+I (6) boot:  0              nvs        WiFi data 01 02 00011000 00006000
+I (6) boot:  1         phy_init          RF data 01 01 00017000 00001000
+I (6) boot:  2          factory      factory app 00 00 00020000 00700000
+I (6) boot:  3          storage     Unknown data 01 82 00720000 008e0000
+I (7) esp_image: segment 0: paddr=00020020 vaddr=40020020 size=0a8c4h ( 43204) map
+I (9) esp_image: segment 1: paddr=0002a8ec vaddr=30100000 size=00224h (   548) load
+I (9) esp_image: segment 2: paddr=0002ab18 vaddr=30100230 size=00048h (    72) load
+I (10) esp_image: segment 3: paddr=0002ab68 vaddr=4ff20000 size=054b0h ( 21680) load
+I (11) esp_image: segment 4: paddr=00030020 vaddr=40000020 size=156d8h ( 87768) map
+I (17) esp_image: segment 5: paddr=00045700 vaddr=4ff254b0 size=0a040h ( 41024) load
+I (20) esp_image: segment 6: paddr=0004f748 vaddr=4ff2f500 size=02bb4h ( 11188) load
+I (23) boot: Loaded app from partition at offset 0x20000
+W (23) pmu_pvt: blk_version is less than 2, pvt auto dbias init not supported in efuse.
+I (24) hex_psram: vendor id    : 0x0d (AP)
+I (24) hex_psram: Latency      : 0x01 (Fixed)
+I (24) hex_psram: DriveStr.    : 0x00 (25 Ohm)
+I (24) hex_psram: dev id       : 0x01 (generation 2)
+I (24) hex_psram: density      : 0x07 (256 Mbit)
+I (24) hex_psram: good-die     : 0x06 (Pass)
+I (24) hex_psram: SRF          : 0x00 (Slow Refresh)
+I (24) hex_psram: BurstType    : 0x00 ( Wrap)
+I (24) hex_psram: BurstLen     : 0x03 (2048 Byte)
+I (24) hex_psram: BitMode      : 0x01 (X16 Mode)
+I (24) hex_psram: Readlatency  : 0x04 (14 cycles@Fixed)
+I (24) hex_psram: DriveStrength: 0x00 (1/1)
+I (24) MSPI Timing: Enter psram timing tuning
+I (109) esp_psram: Found 32MB PSRAM device
+I (109) esp_psram: Speed: 200MHz
+I (109) hex_psram: psram CS IO is dedicated
+I (109) cpu_start: Multicore app
+I (403) esp_psram: SPI SRAM memory test OK
+I (411) cpu_start: Pro cpu start user code
+I (411) cpu_start: cpu freq: 400000000 Hz
+I (411) app_init: Application information:
+I (411) app_init: Project name:     esp32_p4
+I (411) app_init: App version:      1
+I (411) app_init: Compile time:     Dec 21 2026 11:23:55
+I (411) app_init: ELF file SHA256:  f2f7b311d...
+I (411) app_init: ESP-IDF:          v6.1.1
+I (411) efuse_init: Min chip rev:     v3.1
+I (411) efuse_init: Max chip rev:     v3.99 
+I (411) efuse_init: Chip rev:         v3.1
+I (411) heap_init: Initializing. RAM available for dynamic allocation:
+I (411) heap_init: At 4FF33A10 len 000875B0 (541 KiB): RETENT_RAM
+I (411) heap_init: At 4FFBAFC0 len 00004BF0 (18 KiB): RAM
+I (411) heap_init: At 50108080 len 00007F80 (31 KiB): RTCRAM
+I (411) heap_init: At 30100278 len 00001D88 (7 KiB): SPM
+I (411) esp_psram: Adding pool of 32768K of PSRAM memory to heap allocator
+I (411) spi_flash: detected chip: gd
+I (411) spi_flash: flash io: dio
+I (411) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (411) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+[INFO  periph::hub::console] Console: firmware selected USB-Serial/JTAG (EP1)
+I (412) main_task: Started on CPU0
+I (412) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (412) main_task: Calling app_main()
+
+ESP32-P4X-Function-EV-Board self-test, built Dec 21 2026 11:25:47
+
+Processor: esp32p4, silicon revision v3.1
+  [PASS] both CPU cores are enabled
+  [PASS] a task runs on the second CPU core
+Flash memory: 16 MB
+  [PASS] flash memory size could be read
+  [PASS] flash memory is the expected 16 MB
+Extra RAM (PSRAM): working, 32 MB
+  [PASS] extra RAM (PSRAM) is working
+  [PASS] extra RAM is the expected 32 MB
+  [PASS] extra RAM can store and return data
+Free internal RAM: 581 KB
+  [PASS] internal RAM can store and return data
+Network address (MAC): 24:0a:c4:00:00:01
+  [PASS] the chip has its factory network address (MAC)
+
+========================================
+ BOARD SELF-TEST: PASSED  (9 of 9 checks)
+======================================[INFO  cli::run]

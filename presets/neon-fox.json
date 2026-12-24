@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "id": "neon-fox",
+  "name": "Neon Fox",
+  "author": "kagamian",
+  "description": "Synthwave fox spirit glowing over a retro neon grid.",
+  "default_mood": "smirk",
+  "theme": {
+    "bg_top": "#120424",
+    "bg_bottom": "#2B0B3F",
+    "glow_color": "#FF5E7E",
+    "bg_fx": "grid",
+    "head_shape": "cat",
+    "face_color": "#FF7A2F",
+    "rim_color": "#B83B14",
+    "feature_color": "#1E0A2E",
+    "highlight_color": "#FFF7ED",
+    "blush_color": "#FF66C4",
+    "mouth_fill_color": "#4C102B",
+    "tongue_color": "#FB7185",
+    "accent_color": "#22D3EE",
+    "bubble_bg": "#1A0830",
+    "bubble_border": "#22D3EE",
+    "bubble_fg": "#FFF1F2",
+    "eye_style": "cat",
+    "mouth_style": "cat",
+    "brow_style": "none",
+    "head_scale": 0.90,
+    "eye_y": -0.08,
+    "mouth_y": 0.30,
+    "show_ear_inner": true,
+    "show_whiskers": true,
+    "show_nose": true
+  },
+  "expressions": {
+    "smirk": {
+      "base": "mischievous",
+      "settle_ms": 220,
+      "params": {
+        "eye_open_l": 0.72,
+        "eye_open_r": 0.96,
+        "mouth_smile": 0.9,
+        "blush": 0.45,
+        "glow": 0.75
+      }
+    },
+    "prowl": {
+      "base": "curious",
+      "settle_ms": 260,
+      "params": {
+        "eye_open_l": 0.65,
+        "eye_open_r": 0.65,
+        "eye_scale": 1.12,
+        "mouth_smile": 0.35,
+        "offset_y": 0.04,
+        "glow": 0.65
+      }
+    }
+  },
+  "animations": {
+    "pounce": [
+      { "expr": "prowl", "hold_ms": 260, "look": [-0.5, 0.2] },
+      { "expr": "smirk", "hold_ms": 380, "params": { "offset_y": -0.06 } },
+      { "expr": "joy", "hold_ms": 480, "blink": true }
+    ]
+  }
+}

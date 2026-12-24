@@ -1,0 +1,25 @@
+Description of the factory demo that ESP Launchpad offers for this board, inspected on 2026-12-21.
+Source: https://espressif2022.github.io/ESP32-P4-Function-EV-Board/p4x_function_board_factory_demo_v16_120.bin
+Listing: https://espressif2022.github.io/ESP32-P4-Function-EV-Board/launchpad.toml
+Downloaded for inspection only. NOT written to the board.
+
+Image: 10,551,296 bytes. Bootloader at 0x2000, built for chip revisions v3.1 to v3.99.
+Partition table at 0x9000:
+   nvs        data nvs      0x0000a000  0x5000
+   phy_init   data phy      0x0000f000  0x1000
+   factory    app  factory  0x00010000  0x600000   (program 6,145,872 bytes)
+   storage    data spiffs   0x00610000  0x400000
+   test       app  test     0x00a10000  0x200000
+
+Application, read with: esptool image-info
+Application Information
+=======================
+Project name: esp_brookesia_demo
+App version: 1.2.0
+Compile time: Feb 11 2026 10:37:51
+ELF file SHA256: eaf3372b2deed5385ad51114f251d4ca311e95918360eb73117cf59367e1ecdf
+ESP-IDF: v5.5.2-734-g6e31566ba87
+Minimal eFuse block revision: 0.0
+Maximal eFuse block revision: 1.99
+MMU page size: 64 KB
+Secure version: 0

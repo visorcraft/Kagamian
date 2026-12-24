@@ -1,0 +1,15 @@
+{
+  "plugin": [
+    "./tools/opencode-plugin/kagamian.mjs"
+  ],
+  "mcp": {
+    "servers": {
+      "kagamian": {
+        "type": "local",
+        "command": [
+          "./tools/bin/face-mcp"
+        ]
+      }
+    }
+  }
+}

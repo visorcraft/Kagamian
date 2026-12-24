@@ -1,0 +1,313 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kagamian</title>
+<style>
+:root{--bg:#0b1020;--card:#131b2e;--bd:#24324f;--acc:#38bdf8;--fg:#f1f5f9;--mut:#94a3b8}
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--fg);max-width:920px;margin:16px auto;padding:0 14px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.pill{background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:4px 10px;font-size:12px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px}
+h3{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--acc)}
+button{margin:3px;padding:7px 11px;border:1px solid var(--bd);border-radius:9px;background:#1d2842;color:var(--fg);cursor:pointer;font-size:13px}
+button:hover{background:#29395d}
+button.on{background:var(--acc);color:#0b1020;border-color:var(--acc);font-weight:600}
+input[type=text],input[type=password],input[type=number],input:not([type]){padding:7px 9px;border-radius:9px;border:1px solid var(--bd);background:#0f1627;color:var(--fg);max-width:100%}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:6px 0;font-size:13px;flex-wrap:wrap}
+img{max-width:100%;border-radius:10px;background:#000;margin-top:8px;display:block}
+pre{background:#0f1627;border:1px solid var(--bd);padding:8px;border-radius:9px;overflow:auto;font-size:11px;max-height:170px;margin:6px 0 0}
+</style>
+</head>
+<body>
+<div class="top">
+  <h2 style="margin:0">Kagamian</h2>
+  <div id="badges">
+    <span class="pill" id="b_pack">--</span>
+    <span class="pill" id="b_fps">-- fps</span>
+    <span class="pill" id="b_time">--:--</span>
+    <span class="pill" id="b_net">--</span>
+    <span class="pill" id="b_slot">--</span>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <h3>Screen &amp; Audio</h3>
+    <div class="row"><span>Brightness</span><b id="bl_v">95%</b></div>
+    <input type="range" id="bl" min="5" max="100" value="95" oninput="bl_v.textContent=this.value+'%'" onchange="setCfg({brightness:+this.value})">
+    <div class="row"><span>Volume</span><b id="vl_v">60%</b></div>
+    <input type="range" id="vl" min="0" max="100" value="60" oninput="vl_v.textContent=this.value==0?'MUTE':this.value+'%'" onchange="setCfg({volume:+this.value})">
+    <div class="row"><span>Timeout</span><span id="to_btns"></span></div>
+    <div style="margin-top:6px">
+      <button id="b_snd" onclick="toggleSnd()">Sound: OFF</button>
+      <button onclick="setCfg({sleep:true})">Sleep</button>
+      <button onclick="setCfg({wake:true})">Wake</button>
+      <button onclick="setCfg({hud:true})">On-Screen HUD</button>
+      <button onclick="stopSpeak()">Stop Speech</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Clock &amp; Night Dim</h3>
+    <div class="row"><input id="tz" placeholder="ICT-7" size="10"><button onclick="saveClock()">Set TZ</button></div>
+    <div class="row"><span>Night</span><input id="ns" type="number" min="0" max="23" style="width:54px">to<input id="ne" type="number" min="0" max="23" style="width:54px">@<input id="nb" type="number" min="5" max="100" style="width:58px">%</div>
+    <div>
+      <button id="b_ov" onclick="clkTog('overlay')">Overlay</button>
+      <button id="b_ng" onclick="clkTog('night_enabled')">Night Dim</button>
+      <button onclick="saveClock()">Save Clock</button>
+    </div>
+    <h3 style="margin-top:10px">Access Token</h3>
+    <div class="row">
+      <input id="tok" type="password" placeholder="Optional Bearer token" style="flex:1;min-width:120px">
+      <button onclick="saveTok()">Use</button>
+      <span id="tok_st" style="font-size:11px;color:var(--mut)"></span>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="margin-bottom:12px">
+  <h3>Expressions</h3>
+  <div id="btns"></div>
+  <h3 style="margin-top:10px">Animations &amp; Pack (<span id="pk_name">--</span>)</h3>
+  <div id="anims"></div>
+  <div style="margin-top:6px">
+    <input id="say" placeholder="Say something on screen..." size="30">
+    <button onclick="doSay()">Say</button>
+    <button onclick="send({cmd:'clear_text'})">Clear Text</button>
+    <button onclick="send({cmd:'blink'})">Blink</button>
+    <button onclick="resetPack()">Reset Pack</button>
+  </div>
+  <div class="row" style="margin-top:8px">
+    <input type="file" id="pk" accept=".json">
+    <button onclick="uploadPack()">Upload Pack</button>
+    <span id="pk_st" style="color:var(--mut);font-size:12px"></span>
+  </div>
+</div>
+
+<div class="card" style="margin-bottom:12px">
+  <h3>Media, Camera &amp; Mic</h3>
+  <div class="row">
+    <input type="file" id="mf" accept="image/*">
+    <input id="cap" placeholder="Caption..." size="16">
+    <label style="font-size:12px"><input type="checkbox" id="pip"> PiP</label>
+    <button onclick="uploadMedia()">Send (6s)</button>
+    <button onclick="send({cmd:'clear_media'})">Clear</button>
+  </div>
+  <div>
+    <button onclick="shot('/api/screenshot')">Screen Shot</button>
+    <button onclick="shot('/api/snapshot')">Camera Shot</button>
+    <button id="b_mir" onclick="toggleMirror()">Mirror</button>
+    <button onclick="toggleStream()">Live Camera</button>
+    <button onclick="recMic()">Record Mic (3s)</button>
+    <button onclick="refresh()">Refresh</button>
+  </div>
+  <audio id="aud" controls hidden style="width:100%;margin-top:8px"></audio>
+  <img id="img" hidden>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <h3>MicroSD Card</h3>
+    <div class="row">
+      <span id="sd_st" style="color:var(--mut)">Checking...</span>
+      <span>
+        <button onclick="sdCmd('mount')">Mount</button>
+        <button onclick="sdCmd('unmount')">Unmount</button>
+        <button onclick="sdCmd('save_snapshot')">Save Photo</button>
+        <button onclick="sdCmd('save_screenshot')">Save Shot</button>
+        <button onclick="loadSd()">List</button>
+      </span>
+    </div>
+    <div id="sd_list" style="font-size:12px;margin-top:6px"></div>
+  </div>
+
+  <div class="card">
+    <h3>Firmware OTA Update</h3>
+    <div class="row">
+      <input type="file" id="fw" accept=".bin">
+      <button onclick="uploadOta()">Upload Firmware</button>
+    </div>
+    <div id="ota_st" style="font-size:12px;color:var(--mut);margin-top:6px">Runs animated OTA progress on screen, then reboots.</div>
+  </div>
+</div>
+
+<div class="card" style="margin-bottom:12px">
+  <h3>Presence, Voice &amp; Agent</h3>
+  <div class="row">
+    <span>
+      <span class="pill" id="p_cam">CAM off</span>
+      <span class="pill" id="p_mic">MIC off</span>
+      <span class="pill" id="p_vox">WS:82 idle</span>
+      <span class="pill" id="p_disp">WS:83 idle</span>
+    </span>
+    <span id="ag_active" style="color:var(--mut);font-size:12px">idle</span>
+  </div>
+  <div style="margin-top:6px">
+    <button id="b_vis" onclick="toggleVision()">Vision Eye-Contact</button>
+    <button onclick="clearAgents()">Clear Agents</button>
+    <button onclick="testPrompt()">Test Prompt</button>
+    <button onclick="clearPrompt()">Clear Prompt</button>
+    <button onclick="testWidget()">Test Widget</button>
+    <button onclick="clearWidget()">Clear Widget</button>
+  </div>
+  <div class="row" style="margin-top:8px"><span>Personality</span></div>
+  <div id="prof_btns"></div>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <h3>Glass Mind &amp; Swarm <span class="pill" id="m_st">off</span></h3>
+    <div>
+      <button onclick="demoMind('mind')">Demo Mind</button>
+      <button onclick="demoMind('swarm')">Demo Swarm</button>
+      <button onclick="postJson('/api/mind/clear',{})">Clear Mind</button>
+    </div>
+    <h3 style="margin-top:10px">Tactile Canvas &amp; Desk Look <span class="pill" id="c_st">off</span></h3>
+    <div>
+      <button onclick="postJson('/api/canvas',{mode:'draw',title:'Sketchpad'})">Draw Pad</button>
+      <button onclick="postJson('/api/desk/look',{title:'Desk Look'})">Desk Look</button>
+      <button onclick="exportCanvas()">Export</button>
+      <button onclick="postJson('/api/canvas/clear',{})">Clear</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Procedural Synth <span class="pill" id="sy_st">idle</span></h3>
+    <div id="sy_motifs"></div>
+    <div style="margin-top:4px">
+      <button onclick="postJson('/api/synth',{ambient:'rain',duration_ms:12000})">Rain</button>
+      <button onclick="postJson('/api/synth',{ambient:'lofi_hum',duration_ms:12000})">Lo-Fi Hum</button>
+      <button onclick="postJson('/api/synth',{ambient:'hearth',duration_ms:12000})">Hearth</button>
+      <button onclick="postJson('/api/synth/stop',{})">Stop</button>
+    </div>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="card">
+    <h3>Room Sense &amp; Desk World</h3>
+    <div>
+      <button id="b_rs" onclick="togSense('room_sync')">Room Sync</button>
+      <button id="b_ac" onclick="togSense('acoustic')">Acoustic</button>
+      <button id="b_gs" onclick="togSense('gestures')">Gestures</button>
+      <button id="b_pm" onclick="togSense('auto_pause_on_palm')">Palm Pause</button>
+    </div>
+    <div style="margin-top:6px">
+      <button onclick="postJson('/api/world',{active:true,scene:'bangkok'})">Bangkok</button>
+      <button onclick="postJson('/api/world',{active:true,scene:'garden'})">Garden</button>
+      <button onclick="postJson('/api/world',{active:true,scene:'cosmos'})">Cosmos</button>
+      <button onclick="postJson('/api/world',{active:false})">Exit World</button>
+    </div>
+    <div style="margin-top:4px">
+      <button onclick="postJson('/api/world',{idle_mode:'sleep'})">Idle: Sleep</button>
+      <button onclick="postJson('/api/world',{idle_mode:'world'})">Idle: World</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Scrapbook &amp; Hardware Expansion</h3>
+    <div class="row">
+      <span id="sb_st" style="color:var(--mut)">0 cards</span>
+      <span>
+        <button onclick="pinScrap('screen')">Pin Screen</button>
+        <button onclick="pinScrap('camera')">Pin Cam</button>
+        <button onclick="postJson('/api/scrapbook/show',{index:0})">Show</button>
+        <button onclick="postJson('/api/scrapbook/clear',{})">Close</button>
+      </span>
+    </div>
+    <div style="margin-top:6px">
+      <span class="pill" id="hw_st">HW off</span>
+      <button onclick="hwAction('/api/hw/servo',{gesture:'nod'})">Servo Nod</button>
+      <button onclick="hwAction('/api/hw/aura',{mode:'mood_sync',mood_sync:true})">Aura Mood</button>
+      <button onclick="hwEnv()">Read Env</button>
+    </div>
+    <div style="margin-top:6px">
+      <span class="pill" id="rv_st">RuView off</span>
+      <button onclick="postJson('/api/ruview',{active:true,sensing:true,c6_csi:true,udp:true,hz:20,view_3d:true})">3D Holo</button>
+      <button onclick="postJson('/api/ruview',{active:true,sensing:true,c6_csi:true,udp:true,hz:20,view_3d:false})">2D Radar</button>
+      <button onclick="postJson('/api/ruview/clear',{stop_sensing:true})">RF Off</button>
+      <button onclick="postJson('/api/ruview',{recalibrate:true})">Recal</button>
+      <button onclick="rvStat()">RF Status</button>
+    </div>
+    <div style="margin-top:6px">
+      <span class="pill" id="ln_st">Apps closed</span>
+      <button onclick="postJson('/api/launcher',{open:true})">Apps Open</button>
+      <button onclick="postJson('/api/launcher',{open:false})">Apps Close</button>
+      <button onclick="lnStat()">Apps Status</button>
+    </div>
+    <pre id="m23_out" hidden></pre>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="card"><h3>Live Events (WS)</h3><pre id="log">Connecting...</pre></div>
+  <div class="card"><h3>Stats</h3><pre id="stats">Loading...</pre></div>
+</div>
+
+<script>
+let streaming=false,cfg={},clk={},mir=false,ws=null;
+let authTok=localStorage.getItem('face_token')||'';
+if(authTok)tok.value=authTok;
+function authHdr(extra){const h=Object.assign({},extra||{});if(authTok)h['Authorization']='Bearer '+authTok;return h;}
+function withTok(u){if(!authTok)return u;return u+(u.includes('?')?'&':'?')+'token='+encodeURIComponent(authTok);}
+function afetch(u,o){o=Object.assign({},o||{});o.headers=authHdr(o.headers);return fetch(u,o);}
+function saveTok(){authTok=tok.value.trim();if(authTok)localStorage.setItem('face_token',authTok);else localStorage.removeItem('face_token');tok_st.textContent=authTok?'Saved':'Cleared';connectWs();refresh();loadSd();}
+
+const faces=['neutral','thinking','happy','joy','surprised','curious','confused','sad','crying','angry','sleepy','love','mischievous','unamused','starstruck'];
+const b=document.getElementById('btns');
+faces.forEach(f=>{const e=document.createElement('button');e.textContent=f;e.onclick=()=>send({cmd:'express',face:f});b.appendChild(e);});
+const ab=document.getElementById('anims');
+['celebrate','gasp','nod','shake','wink','jam','scan','sleepy_nod'].forEach(a=>{const e=document.createElement('button');e.textContent=a;e.onclick=()=>send({cmd:'animate',face:a});ab.appendChild(e);});
+const tb=document.getElementById('to_btns');
+[[60,'1m'],[300,'5m'],[900,'15m'],[1800,'30m'],[0,'Off']].forEach(([v,lbl])=>{const e=document.createElement('button');e.textContent=lbl;e.dataset.v=v;e.onclick=()=>setCfg({timeout_s:v});tb.appendChild(e);});
+const pb=document.getElementById('prof_btns');
+['companion','playful','focused','zen','expressive'].forEach(p=>{const e=document.createElement('button');e.textContent=p;e.dataset.p=p;e.onclick=()=>setProfile(p);pb.appendChild(e);});
+const sm=document.getElementById('sy_motifs');
+['curious','eureka','success','fail','thinking','celebrate','sleepy'].forEach(m=>{const e=document.createElement('button');e.textContent=m;e.onclick=()=>postJson('/api/synth',{motif:m});sm.appendChild(e);});
+let visOn=false,sn={};
+async function postJson(u,o){const r=await afetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o||{})});const d=await r.json();if(!d.ok&&d.error){m23_out.hidden=false;m23_out.textContent=JSON.stringify(d,null,2);}refresh();return d;}
+function demoMind(mode){if(mode==='swarm'){postJson('/api/mind',{mode:'swarm',title:'Swarm Terrarium',nodes:[{id:'coord',label:'Coordinator',kind:'agent',state:'working',subtitle:'routing'},{id:'code',label:'Coder',kind:'agent',state:'working',subtitle:'editing C99'},{id:'test',label:'Verifier',kind:'agent',state:'done',subtitle:'2888 pass'}],edges:[{from:'coord',to:'code',kind:'packet'},{from:'coord',to:'test',kind:'link'}],packets:[{from:'coord',to:'code',label:'patch',color:'#38bdf8'}]});}else{postJson('/api/mind',{mode:'mind',title:'Glass Mind',nodes:[{id:'root',label:'Goal',kind:'root',state:'pinned'},{id:'a',label:'face_app.c',kind:'file',state:'active'},{id:'b',label:'Zero Leak',kind:'finding',state:'done'}],edges:[{from:'root',to:'a',kind:'explore'},{from:'a',to:'b',kind:'link'}],packets:[{from:'root',to:'a',label:'read',color:'#38bdf8'}]});}}
+async function exportCanvas(){const d=await (await afetch('/api/canvas/export')).json();m23_out.hidden=false;m23_out.textContent=JSON.stringify(d,null,2);}
+function togSense(k){const o={};o[k]=!sn[k];postJson('/api/sense',o);}
+async function pinScrap(src){const d=await postJson('/api/scrapbook/pin',{source:src,title:'Pinned '+new Date().toLocaleTimeString()});m23_out.hidden=false;m23_out.textContent=JSON.stringify(d,null,2);}
+async function hwAction(u,o){const d=await postJson(u,o);m23_out.hidden=false;m23_out.textContent=JSON.stringify(d,null,2);}
+async function hwEnv(){const d=await (await afetch('/api/hw/env')).json();m23_out.hidden=false;m23_out.textContent=JSON.stringify(d,null,2);}
+async function rvStat(){const d=await (await afetch('/api/ruview')).json();m23_out.hidden=false;m23_out.textContent=JSON.stringify(d,null,2);}
+async function lnStat(){const d=await (await afetch('/api/launcher')).json();m23_out.hidden=false;m23_out.textContent=JSON.stringify(d,null,2);if(d.launcher)ln_st.textContent=d.launcher.open?'Apps open':'Apps closed';}
+async function toggleVision(){await afetch('/api/vision',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({enabled:!visOn,eye_contact:true})});refresh();}
+async function setProfile(p){await afetch('/api/agent',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cmd:'personality',profile:p})});refresh();}
+async function clearAgents(){await afetch('/api/agent',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cmd:'agents',action:'clear'})});refresh();}
+async function testPrompt(){await afetch('/api/prompt',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title:'Deploy release? 🚀',body:'Approve rollout to production?',timeout_ms:20000,buttons:[{id:'approve',label:'Approve',style:'primary'},{id:'cancel',label:'Cancel',style:'danger'}]})});refresh();}
+async function clearPrompt(){await afetch('/api/prompt/clear',{method:'POST'});refresh();}
+async function testWidget(){await afetch('/api/widget',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:'progress',title:'Building firmware ⚡',subtitle:'Linking ESP32-P4 binary...',value:68,ttl_ms:20000})});refresh();}
+async function clearWidget(){await afetch('/api/widget/clear',{method:'POST'});refresh();}
+
+function toggleStream(){const i=document.getElementById('img');streaming=!streaming;if(streaming){i.hidden=false;i.src=withTok('http://'+location.hostname+':81/stream');}else{i.src='';i.hidden=true;}}
+async function toggleMirror(){const r=await afetch('/api/mirror',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({enabled:!mir})});const d=await r.json();if(d.ok){mir=!!d.mirror;b_mir.className=mir?'on':'';b_mir.textContent=mir?'Mirror: ON':'Mirror';}else{alert('Mirror: '+(d.error||'failed'));}refresh();}
+function recMic(){aud.hidden=false;aud.src=withTok('/api/mic?ms=3000&t='+Date.now());aud.load();}
+async function stopSpeak(){await afetch('/api/speak/stop',{method:'POST'});}
+async function uploadPack(){const f=pk.files[0];if(!f)return;pk_st.textContent='Uploading...';const r=await afetch('/api/pack',{method:'POST',body:f});const d=await r.json();pk_st.textContent=d.ok?'Loaded '+(d.pack?d.pack.name:'ok'):('Err: '+(d.error||'failed'));refresh();}
+async function uploadOta(){const f=fw.files[0];if(!f)return;ota_st.textContent='Uploading '+f.size+' bytes...';try{const r=await afetch('/api/ota',{method:'POST',body:f});const d=await r.json();ota_st.textContent=d.ok?'Done! Rebooting into '+d.partition+'...':('Err: '+(d.error||'failed'));}catch(e){ota_st.textContent='Upload error: '+e;}}
+async function resetPack(){await afetch('/api/pack/reset',{method:'POST'});refresh();}
+async function sdCmd(a){await send({cmd:'sd',action:a});loadSd();}
+async function loadSd(){try{const r=await afetch('/api/sd');if(r.status===401){sd_st.textContent='Auth required';return;}const d=await r.json();sd_st.textContent=d.mounted?(d.name+' ('+d.free_mb+'/'+d.total_mb+' MB free)'):'Not mounted';sd_list.textContent='';(d.entries||[]).forEach(e=>{const row=document.createElement('div');row.className='row';const n=document.createElement('span');n.textContent=e.name+(e.dir?'/':' ('+e.size+' B)');row.appendChild(n);if(!e.dir&&e.name.toLowerCase().endsWith('.json')){const bt=document.createElement('button');bt.textContent='Load Pack';bt.onclick=async()=>{const pr=await afetch('/api/sd/load_pack?path='+encodeURIComponent(e.name),{method:'POST'});const pd=await pr.json();pk_st.textContent=pd.ok?'Loaded '+e.name:('Err: '+(pd.error||'failed'));refresh();};row.appendChild(bt);}sd_list.appendChild(row);});}catch(e){sd_st.textContent='SD err';}}
+async function send(o){await afetch('/api/cmd',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)});refresh();}
+async function setCfg(o){const r=await afetch('/api/settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)});if(r.ok)applyCfg(await r.json());refresh();}
+function toggleSnd(){setCfg({sound:!cfg.sound});}
+function applyCfg(c){cfg=c;if(document.activeElement!==bl)bl.value=c.brightness||95;bl_v.textContent=(c.brightness||95)+'%';if(document.activeElement!==vl)vl.value=c.volume??60;vl_v.textContent=(c.volume==0?'MUTE':(c.volume??60)+'%');b_snd.textContent='Sound: '+(c.sound?'ON':'OFF');b_snd.className=c.sound?'on':'';[...tb.children].forEach(x=>x.className=(+x.dataset.v===c.timeout_s)?'on':'');}
+async function saveClock(){const o={tz:tz.value||'ICT-7',night_start:+ns.value,night_end:+ne.value,night_brightness:+nb.value};await afetch('/api/clock',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)});refresh();}
+async function clkTog(k){const o={};o[k]=!clk[k];await afetch('/api/clock',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)});refresh();}
+async function doSay(){const t=say.value.trim();if(t)await send({cmd:'say',text:t,ms:5000});}
+async function uploadMedia(){const f=mf.files[0];if(!f)return;const q='ms=6000&caption='+encodeURIComponent(cap.value)+(pip.checked?'&pip=1':'');await afetch('/api/media?'+q,{method:'POST',body:f});refresh();}
+async function refresh(){const d=await (await afetch('/api/info')).json();stats.textContent=JSON.stringify(d,null,2);tok_st.textContent=d.auth_enabled?'Auth ON':'Auth OFF';if(d.fps===undefined){b_fps.textContent='LOCKED';b_slot.textContent=d.partition||'';return;}b_pack.textContent=d.pack_name||d.pack||'classic';pk_name.textContent=d.pack_name||d.pack||'classic';mir=!!d.mirror;b_mir.className=mir?'on':'';b_mir.textContent=mir?'Mirror: ON':'Mirror';b_fps.textContent=d.sleeping?'SLEEPING':(d.mirror?'MIRROR':d.fps+' fps');b_time.textContent=(d.clock&&d.clock.time?d.clock.time.slice(11,16):'--:--')+' '+(d.clock?d.clock.tz:'');b_net.textContent=(d.wifi&&d.wifi.connected?d.wifi.rssi+' dBm':'offline')+(d.ethernet&&d.ethernet.link_up?' +ETH':'');b_slot.textContent=d.partition+' | '+Math.round(d.free_psram_kb/1024)+'MB';applyCfg(d);if(d.privacy){p_cam.textContent=d.privacy.camera?'CAM LIVE':'CAM off';p_cam.style.color=d.privacy.camera?'#4ade80':'var(--mut)';p_mic.textContent=d.privacy.mic?'MIC LIVE':'MIC off';p_mic.style.color=d.privacy.mic?'#f87171':'var(--mut)';}if(d.vision){visOn=!!d.vision.enabled;b_vis.className=visOn?'on':'';b_vis.textContent=visOn?(d.vision.present?'Vision: PRESENT':'Vision: ON'):'Vision Eye-Contact';}if(d.voice){p_vox.textContent='WS:82 '+(d.voice.active?'LIVE':('idle'));}if(d.display){p_disp.textContent='WS:83 '+(d.display.active?((d.display.pip?'PiP ':'LIVE ')+d.display.fps+'fps'):'idle');p_disp.style.color=d.display.active?'#38bdf8':'var(--mut)';}if(d.agent){ag_active.textContent=(d.agent.active_source?d.agent.active_source+':'+d.agent.active_activity:'idle');[...pb.children].forEach(x=>x.className=(x.dataset.p===d.agent.profile)?'on':'');}m_st.textContent=d.mind_active?'ON':'off';c_st.textContent=d.canvas_active?'ON':'off';sy_st.textContent=d.synth_active?'PLAY':'idle';if(d.sense){sn=d.sense;b_rs.className=sn.room_sync?'on':'';b_ac.className=sn.acoustic?'on':'';b_gs.className=sn.gestures?'on':'';b_pm.className=sn.auto_pause_on_palm?'on':'';}if(d.scrapbook){sb_st.textContent=d.scrapbook.count+' card(s)'+(d.scrapbook.showing?' · SHOWING':'');}if(d.hw){const on=[d.hw.servo?'S':'',d.hw.aura?'A':'',d.hw.env?'E':''].filter(Boolean).join('+');hw_st.textContent=on?('HW '+on):'HW off';}if(typeof rv_st!=='undefined'){rv_st.textContent=(d.ruview_sensing?(d.ruview_active?'RF RADAR':'RF SENSE'):'RuView off')+(d.c6_csi_ready?' · C6':'');}if(d.clock){clk=d.clock;if(document.activeElement!==tz)tz.value=clk.tz;if(document.activeElement!==ns)ns.value=clk.night_start;if(document.activeElement!==ne)ne.value=clk.night_end;if(document.activeElement!==nb)nb.value=clk.night_brightness;b_ov.className=clk.overlay?'on':'';b_ng.className=clk.night_enabled?'on':'';}}
+function shot(u){img.hidden=false;img.src=withTok(u+'?t='+Date.now());}
+function connectWs(){if(ws)try{ws.close();}catch(e){}ws=new WebSocket(withTok('ws://'+location.host+'/ws'));ws.onopen=()=>log.textContent='WS connected.\n';ws.onmessage=e=>{log.textContent=e.data+'\n'+log.textContent.slice(0,900);};}
+connectWs();refresh();loadSd();setInterval(refresh,3000);
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "id": "classic",
+  "name": "Classic Smiley",
+  "author": "kagamian",
+  "description": "The original warm golden yellow desk companion.",
+  "default_mood": "happy",
+  "theme": {
+    "bg_top": "#10162B",
+    "bg_bottom": "#23294A",
+    "glow_color": "#FF9A3C",
+    "bg_fx": "gradient",
+    "head_shape": "circle",
+    "face_color": "#FFCC4D",
+    "rim_color": "#D98F17",
+    "feature_color": "#3B2A1F",
+    "highlight_color": "#FFFFFF",
+    "blush_color": "#F2697C",
+    "mouth_fill_color": "#78202B",
+    "tongue_color": "#EF7A93",
+    "accent_color": "#FF9A3C",
+    "bubble_bg": "#121724",
+    "bubble_border": "#6078A0",
+    "bubble_fg": "#F8FAFC",
+    "eye_style": "round",
+    "mouth_style": "classic",
+    "brow_style": "classic",
+    "head_scale": 1.0
+  }
+}

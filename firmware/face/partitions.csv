@@ -1,0 +1,15 @@
+# Flash layout of the face firmware (16 MB flash). The table sits at 0x10000,
+# as in the self-test (see ../../docs/03-esp-idf-for-this-chip.md).
+#
+# Two application slots of 6 MB each make updates over the network possible:
+# a new version is written into the slot not in use, and a version that fails
+# to start is rolled back to the other slot.
+#
+# Name,     Type, SubType,  Offset,    Size,      Flags
+nvs,        data, nvs,      0x11000,   0x6000,
+phy_init,   data, phy,      0x17000,   0x1000,
+otadata,    data, ota,      0x18000,   0x2000,
+ota_0,      app,  ota_0,    0x20000,   0x600000,
+ota_1,      app,  ota_1,    0x620000,  0x600000,
+storage,    data, spiffs,   0xC20000,  0x3D0000,
+coredump,   data, coredump, 0xFF0000,  0x10000,

@@ -1,0 +1,332 @@
+{
+  "schema_version": 1,
+  "timestamp": "2026-12-21T23:36:49Z",
+  "git_rev": "8c500da",
+  "mode": "full",
+  "duration_s": 97.87,
+  "host": "kagamian.local",
+  "resolved_ip": "redacted",
+  "partition": "ota_1",
+  "version": "0.1.0",
+  "pack": "astro-bot",
+  "boot_healthy": true,
+  "capabilities": {
+    "prompt": false,
+    "widget": false,
+    "display": false,
+    "pip": false
+  },
+  "memory": {
+    "start_psram_kb": 25290,
+    "end_psram_kb": 25290,
+    "total_psram_delta_kb": 0,
+    "start_internal_kb": 170,
+    "end_internal_kb": 171,
+    "total_internal_delta_kb": 1
+  },
+  "suites": {
+    "net": {
+      "ok": true,
+      "tcp_connect_ms": 4.43,
+      "tcp_ping": {
+        "count": 30,
+        "min_ms": 3.62,
+        "p50_ms": 11.04,
+        "p95_ms": 135.0,
+        "p99_ms": 213.0,
+        "mean_ms": 27.2,
+        "max_ms": 217.52
+      },
+      "tcp_express": {
+        "count": 15,
+        "min_ms": 4.21,
+        "p50_ms": 11.01,
+        "p95_ms": 78.09,
+        "p99_ms": 93.11,
+        "mean_ms": 24.59,
+        "max_ms": 96.86
+      },
+      "tcp_state": {
+        "count": 15,
+        "min_ms": 4.75,
+        "p50_ms": 10.35,
+        "p95_ms": 60.75,
+        "p99_ms": 86.54,
+        "mean_ms": 19.57,
+        "max_ms": 92.98
+      },
+      "ws_connect_ms": 18.09,
+      "ws_ping": {
+        "count": 20,
+        "min_ms": 57.43,
+        "p50_ms": 122.68,
+        "p95_ms": 211.99,
+        "p99_ms": 231.71,
+        "mean_ms": 127.87,
+        "max_ms": 236.63
+      },
+      "http_info": {
+        "count": 20,
+        "min_ms": 17.13,
+        "p50_ms": 57.54,
+        "p95_ms": 188.73,
+        "p99_ms": 191.74,
+        "mean_ms": 67.65,
+        "max_ms": 192.49
+      },
+      "http_cmd": {
+        "count": 20,
+        "min_ms": 57.26,
+        "p50_ms": 108.32,
+        "p95_ms": 194.42,
+        "p99_ms": 198.12,
+        "mean_ms": 107.71,
+        "max_ms": 199.05
+      },
+      "elapsed_s": 7.98
+    },
+    "render": {
+      "ok": true,
+      "scenes": {
+        "neutral": {
+          "fps": 40.0,
+          "shown": 40.0,
+          "draw_us": 15074,
+          "max_draw_us": 20240,
+          "show_us": 8742,
+          "free_internal_kb": 171,
+          "free_psram_kb": 25290
+        },
+        "thinking": {
+          "fps": 31.0,
+          "shown": 31.0,
+          "draw_us": 22414,
+          "max_draw_us": 28445,
+          "show_us": 9500,
+          "free_internal_kb": 171,
+          "free_psram_kb": 25290
+        },
+        "love": {
+          "fps": 29.5,
+          "shown": 29.5,
+          "draw_us": 28998,
+          "max_draw_us": 33779,
+          "show_us": 3778,
+          "free_internal_kb": 171,
+          "free_psram_kb": 25290
+        },
+        "starstruck": {
+          "fps": 30.0,
+          "shown": 30.0,
+          "draw_us": 27140,
+          "max_draw_us": 34686,
+          "show_us": 5614,
+          "free_internal_kb": 171,
+          "free_psram_kb": 25290
+        },
+        "say_bubble": {
+          "fps": 30.5,
+          "shown": 30.5,
+          "draw_us": 23556,
+          "max_draw_us": 33689,
+          "show_us": 8584,
+          "free_internal_kb": 171,
+          "free_psram_kb": 25171
+        },
+        "hud_open": {
+          "fps": 12.5,
+          "shown": 12.5,
+          "draw_us": 71386,
+          "max_draw_us": 89661,
+          "show_us": 10160,
+          "free_internal_kb": 171,
+          "free_psram_kb": 25171
+        },
+        "face_prompt": {
+          "skipped": true,
+          "reason": "endpoint not present on running firmware"
+        },
+        "face_widget": {
+          "skipped": true,
+          "reason": "endpoint not present on running firmware"
+        },
+        "sleep": {
+          "sleeping": true,
+          "fps": 0,
+          "shown": 0,
+          "draw_us": 0,
+          "max_draw_us": 0,
+          "show_us": 0,
+          "free_internal_kb": 171,
+          "free_psram_kb": 25171,
+          "zero_render_ok": true,
+          "wake_ms": 37.97,
+          "wake_verify_ms": 224.16
+        }
+      },
+      "elapsed_s": 29.52
+    },
+    "camera": {
+      "ok": true,
+      "cold_snapshot_ms": 1670.82,
+      "cold_snapshot_bytes": 84313,
+      "screenshot_ms": 1283.68,
+      "screenshot_bytes": 62037,
+      "mjpeg": {
+        "frames": 5,
+        "first_frame_ms": 2782.04,
+        "fps": 2.26,
+        "avg_frame_bytes": 84003,
+        "all_valid_jpeg": true,
+        "concurrent_info": {
+          "count": 5,
+          "min_ms": 56.77,
+          "p50_ms": 162.84,
+          "p95_ms": 225.4,
+          "p99_ms": 228.67,
+          "mean_ms": 153.35,
+          "max_ms": 229.49
+        },
+        "concurrent_errors": []
+      },
+      "multi_consumer": {
+        "warm_snapshot_ms": 2300.39,
+        "warm_snapshot_bytes": 86621,
+        "mjpeg_frames": 3,
+        "privacy_cam_badge": true,
+        "consumers_peak": {
+          "mirror": 1,
+          "mjpeg": 1,
+          "snapshot": 0,
+          "vision": 1
+        },
+        "peak_free_psram_kb": 17108,
+        "psram_delta_kb": 0
+      },
+      "psram_delta_kb": 0,
+      "internal_delta_kb": 1,
+      "elapsed_s": 21.21
+    },
+    "voice": {
+      "ok": true,
+      "muted_verified": true,
+      "mic_300ms_latency_ms": 2078.74,
+      "mic_300ms_bytes": 26504,
+      "ptt_start_ms": 389.72,
+      "ptt_stop_ms": 1644.04,
+      "ptt_wav_bytes": 67116,
+      "speak_async_ms": 1780.85,
+      "speak_stop_ms": 278.55,
+      "duplex": {
+        "duration_s": 10.09,
+        "down_frames": 505,
+        "up_frames": 370,
+        "up_fps": 36.68,
+        "ref_frames": 366,
+        "play_active_frames": 366,
+        "barge_in_ack_ms": 149.83,
+        "barge_in_flushed": 4,
+        "barge_ins": 1,
+        "stale_dropped": 5,
+        "underruns": 6,
+        "overruns": 0,
+        "disconnects": 0,
+        "errors": [],
+        "psram_delta_kb": 0
+      },
+      "psram_delta_kb": 0,
+      "internal_delta_kb": 0,
+      "elapsed_s": 20.18
+    },
+    "agent": {
+      "ok": true,
+      "activity": {
+        "count": 10,
+        "min_ms": 81.86,
+        "p50_ms": 304.24,
+        "p95_ms": 553.95,
+        "p99_ms": 554.42,
+        "mean_ms": 329.94,
+        "max_ms": 554.54
+      },
+      "preemption_verified": true,
+      "preemption_ms": 499.03,
+      "perform": {
+        "count": 5,
+        "min_ms": 138.95,
+        "p50_ms": 168.54,
+        "p95_ms": 358.75,
+        "p99_ms": 372.98,
+        "mean_ms": 227.98,
+        "max_ms": 376.53
+      },
+      "get_agent": {
+        "count": 10,
+        "min_ms": 103.75,
+        "p50_ms": 121.34,
+        "p95_ms": 230.9,
+        "p99_ms": 260.32,
+        "mean_ms": 145.74,
+        "max_ms": 267.67
+      },
+      "active_leases_seen": 4,
+      "clear_ms": 208.58,
+      "cleared_ok": true,
+      "psram_delta_kb": 0,
+      "elapsed_s": 8.33
+    },
+    "media": {
+      "ok": true,
+      "pil_used": true,
+      "jpeg": {
+        "bytes": 5517,
+        "upload_ms": 392.02,
+        "clear_ms": 141.41,
+        "psram_delta_kb": 0
+      },
+      "vcaf": {
+        "frames": 8,
+        "bytes": 41509,
+        "upload_ms": 376.88,
+        "clear_ms": 230.96,
+        "psram_delta_kb": 0
+      },
+      "pip": {
+        "skipped": true,
+        "reason": "endpoint not present on running firmware"
+      },
+      "pack_swap": {
+        "target": "cyberbot",
+        "restored": "astro-bot",
+        "swap_to_ms": 260.29,
+        "swap_back_ms": 323.16,
+        "psram_delta_kb": 0
+      },
+      "psram_delta_kb": 0,
+      "elapsed_s": 6.19
+    },
+    "display": {
+      "ok": true,
+      "skipped": true,
+      "reason": "endpoint not present on running firmware",
+      "elapsed_s": 0.0
+    }
+  },
+  "summary": {
+    "ok": true,
+    "passed_suites": [
+      "net",
+      "render",
+      "camera",
+      "voice",
+      "agent",
+      "media"
+    ],
+    "skipped_suites": [
+      "display"
+    ],
+    "failed_suites": [],
+    "total_psram_delta_kb": 0,
+    "total_internal_delta_kb": 1
+  }
+}

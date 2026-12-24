@@ -1,0 +1,15 @@
+# Partition table for the ESP32-P4X-Function-EV-Board with its 16 MB of flash.
+#
+# This table itself sits at 0x10000 (CONFIG_PARTITION_TABLE_OFFSET in
+# sdkconfig.defaults). On the ESP32-P4 the bootloader starts at 0x2000, so the
+# usual table position (0x8000) would leave it only 24 kB, and ESP-IDF's default
+# bootloader nearly fills that. At 0x10000 the bootloader has 56 kB.
+#
+# The first four partitions match the firmware the board came with. Only
+# "factory" is used by the self-test program; "storage" is free for files.
+#
+# Name,     Type, SubType, Offset,    Size,      Flags
+nvs,        data, nvs,     0x11000,   0x6000,
+phy_init,   data, phy,     0x17000,   0x1000,
+factory,    app,  factory, 0x20000,   0x700000,
+storage,    data, spiffs,  0x720000,  0x8E0000,

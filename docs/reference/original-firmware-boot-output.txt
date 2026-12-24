@@ -1,0 +1,237 @@
+# Start-up output of the board's ORIGINAL firmware, captured on 2026-12-21
+# right after the backup was restored to the board.
+#
+# Firmware: "esp_brookesia_demo" version 1.0.1, Espressif's "ESP_Brookesia Phone"
+# demo, compiled Oct 16 2026 with a modified ESP-IDF v6.1.
+#
+# Captured with:  tools/esp-env.sh python tools/serial-capture.py --seconds 25
+#
+ESP-ROM:esp32p4-eco7-20260109
+Build:Jan  9 2026
+rst:0x17 (CHIP_USB_UART_RESET),boot:0xc (SPI_FAST_FLASH_BOOT)
+Core0 Saved PC:0x4ffb00f2
+Core1 Saved PC:0x4fc06020
+SPI mode:DIO, clock div:1
+load:0x4ffb60d0,len:0x1680
+load:0x4ffab2c0,len:0x1298
+load:0x4ffadfc0,len:0x37cc
+entry 0x4ffab2ca
+I (11) boot: ESP-IDF v6.1-dirty 2nd stage bootloader
+I (11) boot: compile time Oct 16 2026 16:47:37
+I (11) boot: Multicore bootloader
+I (13) boot: chip revision: v3.2
+I (13) boot: efuse block revision: v1.2
+I (13) qio_mode: Enabling default flash chip QIO
+I (14) boot.esp32p4: SPI Speed      : 80MHz
+I (14) boot.esp32p4: SPI Mode       : QIO
+I (15) boot.esp32p4: SPI Flash Size : 16MB
+I (15) boot: Enabling RNG early entropy source...
+I (16) boot: Partition Table:
+I (16) boot: ## Label            Usage          Type ST Offset   Length
+I (17) boot:  0 nvs              WiFi data        01 02 00011000 00006000
+I (18) boot:  1 phy_init         RF data          01 01 00017000 00001000
+I (18) boot:  2 factory          factory app      00 00 00020000 00700000
+I (19) boot:  3 storage          Unknown data     01 82 00720000 00800000
+I (21) boot: End of partition table
+I (21) esp_image: segment 0: paddr=00020020 vaddr=481e0020 size=426328h (4350760) map
+I (472) esp_image: segment 1: paddr=00446350 vaddr=30100000 size=00234h (   564) load
+I (474) esp_image: segment 2: paddr=0044658c vaddr=30100240 size=00048h (    72) load
+I (475) esp_image: segment 3: paddr=004465dc vaddr=4ff40000 size=09a3ch ( 39484) load
+I (482) esp_image: segment 4: paddr=00450020 vaddr=48000020 size=1d7860h (1931360) map
+I (683) esp_image: segment 5: paddr=00627888 vaddr=4ff49a3c size=21600h (136704) load
+I (701) esp_image: segment 6: paddr=00648e90 vaddr=50108080 size=00024h (    36) load
+I (709) boot: Loaded app from partition at offset 0x20000
+I (709) boot: Disabling RNG early entropy source...
+I (713) hex_psram: vendor id    : 0x0d (AP)
+I (714) hex_psram: Latency      : 0x01 (Fixed)
+I (714) hex_psram: DriveStr.    : 0x00 (25 Ohm)
+I (714) hex_psram: dev id       : 0x03 (generation 4)
+I (715) hex_psram: density      : 0x07 (256 Mbit)
+I (715) hex_psram: good-die     : 0x06 (Pass)
+I (716) hex_psram: SRF          : 0x02 (Slow Refresh)
+I (716) hex_psram: BurstType    : 0x00 ( Wrap)
+I (717) hex_psram: BurstLen     : 0x03 (2048 Byte)
+I (717) hex_psram: BitMode      : 0x01 (X16 Mode)
+I (718) hex_psram: Readlatency  : 0x04 (14 cycles@Fixed)
+I (718) hex_psram: DriveStrength: 0x00 (1/1)
+I (719) MSPI Timing: Enter psram timing tuning
+I esp_psram: Found 32MB PSRAM device
+I esp_psram: Speed: 200MHz
+I (1073) mmu_psram: .rodata xip on psram
+I (1162) mmu_psram: .text xip on psram
+I (1165) hex_psram: psram CS IO is dedicated
+I (1165) cpu_start: Multicore app
+I (1525) esp_psram: SPI SRAM memory test OK
+I (1534) cpu_start: GPIO 38 and 37 are used as console UART I/O pins
+I (1535) cpu_start: Pro cpu start user code
+I (1535) cpu_start: cpu freq: 400000000 Hz
+I (1535) app_init: Application information:
+I (1535) app_init: Project name:     esp_brookesia_demo
+I (1535) app_init: App version:      1.0.1
+I (1536) app_init: Compile time:     Oct 16 2026 16:46:01
+I (1536) app_init: ELF file SHA256:  7c4b63529...
+I (1536) app_init: ESP-IDF:          v6.1-dirty
+I (1536) efuse_init: Min chip rev:     v3.1
+I (1537) efuse_init: Max chip rev:     v3.99 
+I (1537) efuse_init: Chip rev:         v3.2
+I (1537) heap_init: Initializing. RAM available for dynamic allocation:
+I (1538) heap_init: At 4FF6F890 len 0004B730 (301 KiB): RETENT_RAM
+I (1538) heap_init: At 4FFBAFC0 len 00004BF0 (18 KiB): RAM
+I (1539) heap_init: At 501080A4 len 00007F5C (31 KiB): RTCRAM
+I (1539) heap_init: At 30100288 len 00001D78 (7 KiB): SPM
+I (1539) esp_psram: Adding pool of 26560K of PSRAM memory to heap allocator
+I (1540) esp_psram: Adding pool of 33K of PSRAM memory gap generated due to end address alignment of irom to the heap allocator
+I (1540) esp_psram: Adding pool of 39K of PSRAM memory gap generated due to end address alignment of drom to the heap allocator
+W (1541) spi_flash: Detected boya flash chip but using generic driver. For optimal functionality, enable `SPI_FLASH_SUPPORT_BOYA_CHIP` in menuconfig
+I (1542) spi_flash: detected chip: generic
+I (1542) spi_flash: flash io: qio
+I (1543) SD_HOST: src_freq_hz: 160000000
+I (1543) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (1544) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (1545) H_SDIO_DRV: sdio_data_to_rx_buf_task started
+I (1545) main_task: Started on CPU0
+I (1545) esp_psram: Reserving pool of 32K of internal memory for DMA/internal allocations
+I (1546) main_task: Calling app_main()
+I (1696) ESP32_P4_EV: Partition size: total: 7703441, used: 6607826
+I (1696) main: SPIFFS mount successfully
+I (1696) sdmmc_periph: SDMMC host controller already created, returning existing handle
+E (1724) sdmmc_common: sdmmc_init_ocr: send_op_cond (1) returned 0x107
+E (1724) vfs_fat_sdmmc: sdmmc_card_init failed (0x107).
+E (1724) SD_HOST: sd_host_del_sdmmc_controller(417): host controller with slot registered
+E (1725) vfs_fat_sdmmc: esp_vfs_fat_sdmmc_sdcard_init failed (0x107).
+W (1725) i2s_common: the rx channel on I2S1 is switched from master to slave for full-duplex mode
+I (1731) ES8311: Work in Slave mode
+W (1734) gpio: conflict found for GPIO[11]
+I (1739) ES8311: Work in Slave mode
+I (1742) bsp_extra_board: rate = 44100bits_cfg = 16
+I (1742) I2S_IF: STD: TX, data_bit: 16, slot_bit: 16, ws_width: 16, slot_mode: STEREO, slot_mask: 0x3
+I (1743) I2S_IF: STD: TX, sample_rate_hz: 44100, mclk_multiple: 256, clk_src: 0
+I (1743) I2S_IF: STD: RX, data_bit: 16, slot_bit: 16, ws_width: 16, slot_mode: STEREO, slot_mask: 0x3
+I (1743) I2S_IF: STD: RX, sample_rate_hz: 44100, mclk_multiple: 256, clk_src: 0
+I (1758) Adev_Codec: Open codec device OK
+I (1758) I2S_IF: Current mode(record) and peer mode have same sample_rate 44100, channel 2, bits_per_sample 16
+I (1758) I2S_IF: STD: RX, data_bit: 16, slot_bit: 16, ws_width: 16, slot_mode: STEREO, slot_mask: 0x3
+I (1759) I2S_IF: STD: RX, sample_rate_hz: 44100, mclk_multiple: 256, clk_src: 0
+I (1773) Adev_Codec: Open codec device OK
+I (1773) bsp_extra_board: ret = 0x0 , Success
+I (1773) LVGL: Starting LVGL task
+W (1773) ledc: GPIO 23 is not usable, maybe conflict with others
+I (1773) ESP32_P4_EV: MIPI DSI PHY Powered on
+I (1774) ESP32_P4_EV: Install MIPI DSI LCD control panel
+I (1774) ESP32_P4_EV: Install EK79007 LCD control panel
+I (1774) jd9165: version: 2.0.2
+I (2062) ESP32_P4_EV: Display initialized
+E (2063) lcd_panel: esp_lcd_panel_swap_xy(60): swap_xy is not supported by this panel
+I (2063) GT911: I2C address initialization procedure skipped - using default GT9xx setup
+I (2063) GT911: TouchPad_ID:0x39,0x31,0x31
+I (2064) GT911: TouchPad_Config_Version:99
+I (2064) ESP32_P4_EV: Touch calibration enabled: 800x480 -> 1024x600
+I (2064) ESP32_P4_EV: Setting LCD backlight: 100%
+[WARN] [esp_brookesia_core.cpp:46](getDisplaySize): Display is not set, use default display
+[INFO] [esp_brookesia_core.cpp:204](beginCore): Library version: 0.4.1
+[WARN] [esp_brookesia_phone_manager.cpp:72](begin): No touch device is set, try to use default touch device
+[WARN] [esp_brookesia_phone_manager.cpp:76](begin): Using default touch device(@0x0x48607e94)
+E (2099) i2s_common: i2s_channel_disable(1516): the channel has not been enabled yet
+I (2335) file_iterator: File : BGM 1.mp3
+I (2341) file_iterator: File : Waka Waka.mp3
+I (2350) file_iterator: File : For Elise.mp3
+I (2355) file_iterator: File : Something.mp3
+I (2361) file_iterator: File : BGM 2.mp3
+I (2362) adc_battery_estimation: Use internal ADC unit
+I (2362) EUI_Setting: Load ble_en: 0
+I (2362) EUI_Setting: Load brightness: 95
+I (2362) EUI_Setting: Load volume: 60
+I (2362) EUI_Setting: Load wifi_en: 0
+I (2363) bsp_extra_board: Setting volume: 60
+I (2363) ESP32_P4_EV: Setting LCD backlight: 95%
+I (2365) transport: Attempt connection with slave: retry[0]
+W (2365) H_SDIO_DRV: Reset slave using GPIO[54]
+I (2365) os_wrapper_esp: GPIO [54] configured
+I (2521) file_iterator: File : good.mp3
+I (2522) file_iterator: File : weak.mp3
+I (2522) file_iterator: File : excellent.mp3
+I (2522) file_iterator: File : normal.mp3
+I (2523) Game2048: Load score: 0
+I (2524) ov02c10: ISP info: 1
+I (2525) ov02c10: Detected Camera sensor PID=0x5602
+I (2617) ov02c10: write_array done,array size:227
+I (2617) ov02c10: dgain_fine 84, dgain_coarse 0, again_coarse 1
+I (2618) ov02c10: set exposure 0x37e
+I (2619) ov02c10: id=30018 is not supported
+I (2619) ov02c10: id=30016 is not supported
+I (2621) ov02c10: set exposure 0x2c7
+I (2621) ov02c10: dgain_fine a4, dgain_coarse 0, again_coarse 1
+I (2623) app_video: version: 2.0.1
+I (2623) app_video: driver:  MIPI-CSI
+I (2623) app_video: card:    MIPI-CSI
+I (2623) app_video: bus:     esp32p4:MIPI-CSI
+I (2623) app_video: width=1288 height=728
+I (2635) app_camera_pipeline: new elements[0]:0x48bfc704, internal:1
+I (2647) app_camera_pipeline: new elements[1]:0x48dcc708, internal:1
+I (2659) app_camera_pipeline: new elements[2]:0x48f9c70c, internal:1
+I (2670) app_camera_pipeline: new elements[3]:0x4916c710, internal:1
+I (2671) app_camera_pipeline: new pipeline 0x481da050, elem_num:4
+I (2671) app_camera_pipeline: new elements[0]:0x481da160, internal:1
+I (2671) app_camera_pipeline: new elements[1]:0x481da1b4, internal:1
+I (2671) app_camera_pipeline: new elements[2]:0x481da208, internal:1
+I (2671) app_camera_pipeline: new elements[3]:0x481da25c, internal:1
+I (2672) app_camera_pipeline: new pipeline 0x481da0d8, elem_num:4
+I (2792) file_iterator: File : 5.jpg
+I (2798) file_iterator: File : 4.jpg
+I (2801) file_iterator: File : 8.jpg
+I (2807) file_iterator: File : 6.jpg
+I (2811) file_iterator: File : 1.jpg
+I (2816) file_iterator: File : 3.jpg
+I (2821) file_iterator: File : 7.jpg
+I (2825) file_iterator: File : 2.jpg
+I (2838) main: Free sram size: 166 KB, total sram size: 391 KB, free psram size: 13087 KB, total psram size: 26633 KB
+I (2839) main: Free sram size: 166 KB, total sram size: 391 KB, free psram size: 13087 KB, total psram size: 26633 KB
+I (2839) main: setup done
+I (2839) main_task: Returned from app_main()
+I (3885) sdio_wrapper: SDIO master: Slot 1, Data-Lines: 4-bit Freq(KHz)[40000 KHz]
+I (3885) sdio_wrapper: GPIOs: CLK[18] CMD[19] D0[14] D1[15] D2[16] D3[17] Slave_Reset[54]
+I (3885) sdio_wrapper: Queues: Tx[20] Rx[20] SDIO-Rx-Mode[1]
+I (3919) sdio_wrapper: Function 0 Blocksize: 512
+I (3920) sdio_wrapper: Function 1 Blocksize: 512
+I (4020) H_SDIO_DRV: Card init success, TRANSPORT_RX_ACTIVE
+I (4020) transport: set_transport_state: 1
+I (4020) transport: Waiting for esp_hosted slave to be ready
+I (4045) H_SDIO_DRV: SDIO Host operating in STREAMING MODE
+I (4045) H_SDIO_DRV: Open data path at slave
+I (4045) H_SDIO_DRV: Starting SDIO process rx task
+I (4072) H_SDIO_DRV: Received ESP_PRIV_IF type message
+I (4073) transport: Received INIT event from ESP32 peripheral
+I (4073) transport: EVENT: 12
+I (4073) transport: Identified slave [esp32c6]
+I (4073) transport: EVENT: 11
+I (4073) transport: capabilities: 0xd
+I (4073) transport: Features supported are:
+I (4073) transport: 	 * WLAN
+I (4073) transport: 	   - HCI over SDIO
+I (4073) transport: 	   - BLE only
+I (4073) transport: EVENT: 13
+W (4074) transport: Version mismatch: Host [2.11.0] > Co-proc [2.3.0] ==> Upgrade co-proc to avoid RPC timeouts
+I (4074) transport: ESP board type is : 13 
+
+
+I (4074) transport: Base transport is set-up, TRANSPORT_TX_ACTIVE
+I (4074) H_API: Transport active
+I (4074) transport: Slave chip Id[12]
+I (4074) transport: raw_tp_dir[-], flow_ctrl: low[60] high[80]
+I (4074) transport: transport_delayed_init
+I (4075) esp_cli: Registering command: crash
+I (4075) esp_cli: Registering command: reboot
+I (4075) esp_cli: Registering command: mem-dump
+I (4075) esp_cli: Registering command: task-dump
+I (4075) esp_cli: Registering command: cpu-dump
+I (4075) esp_cli: Registering command: heap-trace
+I (4075) esp_cli: Registering command: sock-dump
+I (4075) esp_cli: Registering command: host-power-save
+I (4075) hci_stub_drv: Host BT Support: Disabled
+I (4076) H_SDIO_DRV: Received INIT event
+I (4076) H_SDIO_DRV: Event type: 0x22
+I (4076) H_SDIO_DRV: Write thread started
+I (4756) EUI_Setting: wifi_init done
+I (4759) RPC_WRAP: ESP Event: wifi station started
+I (4770) RPC_WRAP: ESP Event: wifi station started
+W (4862) rpc_rsp: Hosted RPC_Resp [0x21a], uid [4], resp code [12298]

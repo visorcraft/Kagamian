@@ -1,0 +1,420 @@
+{
+  "schema_version": 1,
+  "timestamp": "2026-12-22T06:26:39Z",
+  "git_rev": "b460860",
+  "mode": "full",
+  "duration_s": 88.35,
+  "host": "kagamian.local",
+  "resolved_ip": "redacted",
+  "partition": "ota_1",
+  "version": "0.1.0",
+  "pack": "astro-bot",
+  "boot_healthy": true,
+  "capabilities": {
+    "prompt": true,
+    "widget": true,
+    "display": true,
+    "pip": true
+  },
+  "memory": {
+    "start_psram_kb": 25262,
+    "end_psram_kb": 25262,
+    "total_psram_delta_kb": 0,
+    "start_internal_kb": 123,
+    "end_internal_kb": 124,
+    "total_internal_delta_kb": 1
+  },
+  "suites": {
+    "net": {
+      "ok": true,
+      "tcp_connect_ms": 9.29,
+      "tcp_ping": {
+        "count": 30,
+        "min_ms": 3.56,
+        "p50_ms": 8.62,
+        "p95_ms": 33.0,
+        "p99_ms": 51.65,
+        "mean_ms": 13.39,
+        "max_ms": 57.8
+      },
+      "tcp_express": {
+        "count": 15,
+        "min_ms": 3.89,
+        "p50_ms": 10.45,
+        "p95_ms": 26.44,
+        "p99_ms": 27.49,
+        "mean_ms": 12.44,
+        "max_ms": 27.76
+      },
+      "tcp_state": {
+        "count": 15,
+        "min_ms": 4.21,
+        "p50_ms": 9.53,
+        "p95_ms": 31.31,
+        "p99_ms": 42.25,
+        "mean_ms": 13.45,
+        "max_ms": 44.98
+      },
+      "ws_connect_ms": 24.37,
+      "ws_ping": {
+        "count": 20,
+        "min_ms": 51.19,
+        "p50_ms": 71.6,
+        "p95_ms": 92.22,
+        "p99_ms": 95.65,
+        "mean_ms": 71.65,
+        "max_ms": 96.51
+      },
+      "http_info": {
+        "count": 20,
+        "min_ms": 17.03,
+        "p50_ms": 29.58,
+        "p95_ms": 97.97,
+        "p99_ms": 112.7,
+        "mean_ms": 45.18,
+        "max_ms": 116.38
+      },
+      "http_cmd": {
+        "count": 20,
+        "min_ms": 56.36,
+        "p50_ms": 72.92,
+        "p95_ms": 144.95,
+        "p99_ms": 164.69,
+        "mean_ms": 86.29,
+        "max_ms": 169.62
+      },
+      "elapsed_s": 5.11
+    },
+    "render": {
+      "ok": true,
+      "scenes": {
+        "neutral": {
+          "fps": 57.0,
+          "shown": 57.0,
+          "draw_us": 13247,
+          "max_draw_us": 18930,
+          "show_us": 3569,
+          "free_internal_kb": 124,
+          "free_psram_kb": 25262
+        },
+        "thinking": {
+          "fps": 30.5,
+          "shown": 30.5,
+          "draw_us": 19379,
+          "max_draw_us": 20401,
+          "show_us": 12334,
+          "free_internal_kb": 124,
+          "free_psram_kb": 25262
+        },
+        "love": {
+          "fps": 30.5,
+          "shown": 30.5,
+          "draw_us": 26830,
+          "max_draw_us": 35655,
+          "show_us": 5672,
+          "free_internal_kb": 124,
+          "free_psram_kb": 25262
+        },
+        "starstruck": {
+          "fps": 31.0,
+          "shown": 31.0,
+          "draw_us": 24362,
+          "max_draw_us": 26604,
+          "show_us": 7572,
+          "free_internal_kb": 124,
+          "free_psram_kb": 25262
+        },
+        "say_bubble": {
+          "fps": 31.0,
+          "shown": 31.0,
+          "draw_us": 21466,
+          "max_draw_us": 27389,
+          "show_us": 10225,
+          "free_internal_kb": 124,
+          "free_psram_kb": 25144
+        },
+        "hud_open": {
+          "fps": 12.5,
+          "shown": 12.5,
+          "draw_us": 71887,
+          "max_draw_us": 82617,
+          "show_us": 9642,
+          "free_internal_kb": 124,
+          "free_psram_kb": 25144
+        },
+        "face_prompt": {
+          "fps": 12.5,
+          "shown": 12.5,
+          "draw_us": 69526,
+          "max_draw_us": 80393,
+          "show_us": 9534,
+          "free_internal_kb": 124,
+          "free_psram_kb": 25144
+        },
+        "face_widget": {
+          "fps": 19.5,
+          "shown": 19.5,
+          "draw_us": 39604,
+          "max_draw_us": 77094,
+          "show_us": 9258,
+          "free_internal_kb": 124,
+          "free_psram_kb": 25144
+        },
+        "sleep": {
+          "sleeping": true,
+          "fps": 0,
+          "shown": 0,
+          "draw_us": 0,
+          "max_draw_us": 0,
+          "show_us": 0,
+          "free_internal_kb": 124,
+          "free_psram_kb": 25144,
+          "zero_render_ok": true,
+          "wake_ms": 18.59,
+          "wake_verify_ms": 116.13
+        }
+      },
+      "elapsed_s": 30.2
+    },
+    "camera": {
+      "ok": true,
+      "cold_snapshot_ms": 1012.71,
+      "cold_snapshot_bytes": 42620,
+      "screenshot_ms": 391.56,
+      "screenshot_bytes": 61821,
+      "mjpeg": {
+        "frames": 5,
+        "first_frame_ms": 815.05,
+        "fps": 2.36,
+        "avg_frame_bytes": 42700,
+        "all_valid_jpeg": true,
+        "expected_concurrent_samples": 5,
+        "concurrent_worker_finished": true,
+        "concurrent_info": {
+          "count": 5,
+          "min_ms": 51.7,
+          "p50_ms": 122.26,
+          "p95_ms": 303.74,
+          "p99_ms": 318.64,
+          "mean_ms": 164.53,
+          "max_ms": 322.37
+        },
+        "concurrent_errors": []
+      },
+      "multi_consumer": {
+        "warm_snapshot_ms": 840.51,
+        "warm_snapshot_bytes": 42844,
+        "mjpeg_frames": 6,
+        "privacy_cam_badge": true,
+        "consumers_peak": {
+          "mirror": 1,
+          "mjpeg": 1,
+          "snapshot": 0,
+          "vision": 1
+        },
+        "peak_free_psram_kb": 17209,
+        "psram_delta_kb": 0
+      },
+      "psram_delta_kb": 0,
+      "internal_delta_kb": 1,
+      "elapsed_s": 8.27
+    },
+    "voice": {
+      "ok": true,
+      "muted_verified": true,
+      "mic_300ms_latency_ms": 351.56,
+      "mic_300ms_bytes": 26504,
+      "ptt_start_ms": 32.92,
+      "ptt_stop_ms": 1254.65,
+      "ptt_wav_bytes": 77868,
+      "speak_async_ms": 1550.61,
+      "speak_stop_ms": 145.41,
+      "duplex": {
+        "duration_s": 10.18,
+        "down_frames": 478,
+        "up_frames": 291,
+        "up_fps": 28.58,
+        "ref_frames": 281,
+        "play_active_frames": 282,
+        "barge_in_ack_ms": 25.73,
+        "barge_in_flushed": 16,
+        "barge_ins": 1,
+        "stale_dropped": 5,
+        "underruns": 38,
+        "overruns": 0,
+        "disconnects": 0,
+        "errors": [],
+        "psram_delta_kb": 0
+      },
+      "psram_delta_kb": 0,
+      "internal_delta_kb": 0,
+      "elapsed_s": 15.59
+    },
+    "agent": {
+      "ok": true,
+      "activity": {
+        "count": 10,
+        "min_ms": 199.5,
+        "p50_ms": 386.99,
+        "p95_ms": 606.96,
+        "p99_ms": 670.92,
+        "mean_ms": 399.62,
+        "max_ms": 686.91
+      },
+      "preemption_verified": true,
+      "preemption_ms": 833.0,
+      "perform": {
+        "count": 5,
+        "min_ms": 342.67,
+        "p50_ms": 418.68,
+        "p95_ms": 515.08,
+        "p99_ms": 519.37,
+        "mean_ms": 431.36,
+        "max_ms": 520.44
+      },
+      "get_agent": {
+        "count": 10,
+        "min_ms": 145.59,
+        "p50_ms": 466.84,
+        "p95_ms": 675.07,
+        "p99_ms": 706.94,
+        "mean_ms": 439.63,
+        "max_ms": 714.91
+      },
+      "active_leases_seen": 4,
+      "clear_ms": 201.08,
+      "cleared_ok": true,
+      "psram_delta_kb": 0,
+      "elapsed_s": 13.74
+    },
+    "media": {
+      "ok": true,
+      "pil_used": true,
+      "jpeg": {
+        "bytes": 5517,
+        "upload_ms": 55.69,
+        "clear_ms": 229.31,
+        "psram_delta_kb": 0
+      },
+      "vcaf": {
+        "frames": 8,
+        "bytes": 41509,
+        "upload_ms": 1055.19,
+        "clear_ms": 125.06,
+        "psram_delta_kb": 0
+      },
+      "pip": {
+        "ok": true,
+        "upload_ms": 62.15,
+        "clear_ms": 67.01,
+        "bytes": 5517,
+        "pip_reported": true,
+        "psram_delta_kb": 0
+      },
+      "pack_swap": {
+        "target": "cyberbot",
+        "restored": "astro-bot",
+        "swap_to_ms": 353.88,
+        "swap_back_ms": 342.36,
+        "psram_delta_kb": 0
+      },
+      "psram_delta_kb": 0,
+      "elapsed_s": 6.17
+    },
+    "display": {
+      "ok": true,
+      "status_ms": 48.6,
+      "initial_status": {
+        "ok": true,
+        "active": false,
+        "port": 83,
+        "pip": false,
+        "dismiss_on_touch": false,
+        "frames": 40,
+        "dropped": 0,
+        "width": 640,
+        "height": 528,
+        "fps": 0,
+        "caption": ""
+      },
+      "fullscreen": {
+        "ok": true,
+        "config_ack_ok": true,
+        "pong_ok": true,
+        "frames_sent": 20,
+        "avg_frame_bytes": 9964,
+        "elapsed_s": 2.087,
+        "fps": 9.59,
+        "processed_fps": 9.59,
+        "submitted_fps": 9.59,
+        "send_ms": {
+          "count": 20,
+          "min_ms": 0.02,
+          "p50_ms": 74.91,
+          "p95_ms": 153.3,
+          "p99_ms": 154.97,
+          "mean_ms": 69.61,
+          "max_ms": 155.39
+        },
+        "frames_before": 0,
+        "dropped_before": 0,
+        "device_frames": 20,
+        "device_dropped": 0,
+        "delta_frames": 20,
+        "delta_dropped": 0,
+        "device_fps": 9.0
+      },
+      "pip": {
+        "ok": true,
+        "config_ack_ok": true,
+        "pong_ok": true,
+        "frames_sent": 20,
+        "avg_frame_bytes": 11667,
+        "elapsed_s": 2.308,
+        "fps": 8.67,
+        "processed_fps": 8.67,
+        "submitted_fps": 8.67,
+        "send_ms": {
+          "count": 20,
+          "min_ms": 0.02,
+          "p50_ms": 72.3,
+          "p95_ms": 199.45,
+          "p99_ms": 204.16,
+          "mean_ms": 78.83,
+          "max_ms": 205.33
+        },
+        "frames_before": 20,
+        "dropped_before": 0,
+        "device_frames": 40,
+        "device_dropped": 0,
+        "delta_frames": 20,
+        "delta_dropped": 0,
+        "device_fps": 9.0
+      },
+      "closed_cleanly": true,
+      "psram_delta_kb": 0,
+      "elapsed_s": 6.11
+    }
+  },
+  "summary": {
+    "ok": true,
+    "passed_suites": [
+      "net",
+      "render",
+      "camera",
+      "voice",
+      "agent",
+      "media",
+      "display"
+    ],
+    "skipped_suites": [],
+    "failed_suites": [],
+    "total_psram_delta_kb": 0,
+    "total_internal_delta_kb": 1,
+    "restore_ok": true
+  },
+  "restore": {
+    "ok": true,
+    "errors": []
+  }
+}

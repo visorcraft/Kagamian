@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "id": "slime-spirit",
+  "name": "Slime Spirit",
+  "author": "kagamian",
+  "description": "A bouncy glowing mint-jelly spirit floating under twilight stars.",
+  "default_mood": "happy",
+  "theme": {
+    "bg_top": "#0A192F",
+    "bg_bottom": "#132E35",
+    "glow_color": "#5EEAD4",
+    "bg_fx": "stars",
+    "head_shape": "blob",
+    "face_color": "#5EEAD4",
+    "rim_color": "#0F766E",
+    "feature_color": "#0F2F36",
+    "highlight_color": "#F0FDFA",
+    "blush_color": "#FDA4AF",
+    "mouth_fill_color": "#115E59",
+    "tongue_color": "#FDA4AF",
+    "accent_color": "#99F6E4",
+    "heart_color": "#FB7185",
+    "heart_edge_color": "#BE123C",
+    "star_color": "#FEF08A",
+    "star_edge_color": "#0D9488",
+    "bubble_bg": "#0B242B",
+    "bubble_border": "#5EEAD4",
+    "bubble_fg": "#F0FDFA",
+    "eye_style": "anime",
+    "mouth_style": "minimal",
+    "brow_style": "none",
+    "head_scale": 0.96,
+    "eye_spacing": 0.34,
+    "eye_y": -0.10,
+    "eye_radius": 0.135,
+    "mouth_y": 0.28,
+    "mouth_width": 0.20,
+    "blush_x": 0.50,
+    "blush_y": 0.20
+  },
+  "expressions": {
+    "boing": {
+      "base": "joy",
+      "settle_ms": 160,
+      "spring": 1.0,
+      "params": { "offset_y": -0.09, "eye_squint": 0.9, "mouth_open": 0.55, "blush": 0.75, "glow": 0.9 }
+    },
+    "melt": {
+      "base": "sleepy",
+      "settle_ms": 900,
+      "params": { "offset_y": 0.08, "eye_open_l": 0.18, "eye_open_r": 0.18, "mouth_smile": 0.3, "blush": 0.5 }
+    }
+  },
+  "animations": {
+    "bounce": {
+      "loops": 2,
+      "steps": [
+        { "expr": "boing", "hold_ms": 280 },
+        { "expr": "happy", "hold_ms": 260, "params": { "offset_y": 0.05 } }
+      ]
+    },
+    "shimmy": [
+      { "expr": "curious", "hold_ms": 250, "params": { "offset_x": -0.07 } },
+      { "expr": "joy", "hold_ms": 250, "params": { "offset_x": 0.07 } },
+      { "expr": "boing", "hold_ms": 300, "params": { "offset_x": 0.0 } }
+    ]
+  }
+}

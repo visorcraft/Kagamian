@@ -1,0 +1,18 @@
+dependencies:
+  idf: ">=5.5.3"
+  # Espressif's board support package for this board, used only to switch the
+  # screen, touch, audio and camera on (see CONFIG in sdkconfig.defaults: no GUI library).
+  espressif/esp32_p4_function_ev_board: "^5"
+  # The 7-inch screen fitted to this kit has a JD9165 controller (the board's
+  # original firmware says so in its start-up log), not the EK79007 the board
+  # support package expects, so the panel is driven directly with this driver.
+  espressif/esp_lcd_jd9165: "^2.0.2"
+  # Wireless. The board has no radio of its own: Wi-Fi comes from the ESP32-C6
+  # module beside the chip, reached over SDIO with Espressif's ESP-Hosted.
+  # 2.11.0 is the version the board's original firmware used with this module
+  # (its start-up log says "Host [2.11.0]"), and esp_wifi_remote 1.6.3 is the
+  # last release that stays on the 2.x line. The module itself runs 2.3.0.
+  espressif/esp_hosted: "2.11.0"
+  espressif/esp_wifi_remote: "1.6.3"
+  # Local network hostname discovery (kagamian.local).
+  espressif/mdns: "^1.3.0"

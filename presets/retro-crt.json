@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "id": "retro-crt",
+  "name": "Retro CRT",
+  "author": "kagamian",
+  "description": "Phosphor-green pixel terminal floating inside warm CRT scanlines.",
+  "default_mood": "neutral",
+  "theme": {
+    "bg_top": "#021107",
+    "bg_bottom": "#04220E",
+    "glow_color": "#22C55E",
+    "bg_fx": "scanlines",
+    "head_shape": "none",
+    "face_color": "#041A0B",
+    "rim_color": "#166534",
+    "feature_color": "#4ADE80",
+    "highlight_color": "#DCFCE7",
+    "blush_color": "#16A34A",
+    "mouth_fill_color": "#052E16",
+    "tongue_color": "#86EFAC",
+    "accent_color": "#22C55E",
+    "mark_blue_color": "#38BDF8",
+    "mark_red_color": "#F59E0B",
+    "heart_color": "#4ADE80",
+    "heart_edge_color": "#166534",
+    "star_color": "#BBF7D0",
+    "star_edge_color": "#15803D",
+    "bubble_bg": "#031A0A",
+    "bubble_border": "#4ADE80",
+    "bubble_fg": "#DCFCE7",
+    "eye_style": "pixel",
+    "mouth_style": "pixel",
+    "brow_style": "none",
+    "head_scale": 1.0,
+    "eye_spacing": 0.40,
+    "eye_y": -0.18,
+    "eye_radius": 0.16,
+    "mouth_y": 0.34,
+    "mouth_width": 0.30,
+    "feature_glow": true
+  },
+  "expressions": {
+    "compile": {
+      "base": "thinking",
+      "settle_ms": 260,
+      "params": { "eye_open_l": 0.65, "eye_open_r": 0.65, "mouth_open": 0.15, "mouth_smile": 0.0, "glow": 0.5 }
+    },
+    "hacker": {
+      "base": "mischievous",
+      "settle_ms": 200,
+      "params": { "eye_open_l": 0.55, "eye_open_r": 0.55, "mouth_smile": 0.9, "glow": 0.85 }
+    },
+    "panic": {
+      "base": "surprised",
+      "settle_ms": 100,
+      "spring": 0.9,
+      "params": { "eye_scale": 1.25, "mouth_open": 0.9, "mouth_smile": -0.6, "mark": "anger", "mark_alpha": 1.0, "glow": 1.0 }
+    }
+  },
+  "animations": {
+    "boot_seq": [
+      { "expr": "sleepy", "hold_ms": 300 },
+      { "expr": "compile", "hold_ms": 400, "look": [-0.5, 0] },
+      { "expr": "compile", "hold_ms": 400, "look": [0.5, 0] },
+      { "expr": "hacker", "hold_ms": 600, "talk": 0.5 }
+    ],
+    "build_fail": [
+      { "expr": "panic", "hold_ms": 450 },
+      { "expr": "sad", "hold_ms": 650, "blink": true }
+    ]
+  }
+}

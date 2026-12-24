@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "id": "cyberbot",
+  "name": "CyberBot",
+  "author": "kagamian",
+  "description": "Sleek visor robot with glowing cyan LED eyes and an oscilloscope mouth.",
+  "default_mood": "neutral",
+  "theme": {
+    "bg_top": "#040A14",
+    "bg_bottom": "#0D1E38",
+    "glow_color": "#00E5FF",
+    "bg_fx": "grid",
+    "head_shape": "robot",
+    "face_color": "#0C1829",
+    "rim_color": "#3B5273",
+    "feature_color": "#00F5FF",
+    "highlight_color": "#E0FFFF",
+    "blush_color": "#FF4FA3",
+    "mouth_fill_color": "#003B4F",
+    "tongue_color": "#00B8D4",
+    "accent_color": "#00E5FF",
+    "mark_blue_color": "#38BDF8",
+    "mark_red_color": "#FF3B6B",
+    "heart_color": "#FF4FA3",
+    "heart_edge_color": "#9D174D",
+    "star_color": "#FDE047",
+    "star_edge_color": "#0284C7",
+    "bubble_bg": "#061527",
+    "bubble_border": "#00E5FF",
+    "bubble_fg": "#D8FCFF",
+    "eye_style": "led",
+    "mouth_style": "wave",
+    "brow_style": "none",
+    "head_scale": 0.90,
+    "eye_spacing": 0.38,
+    "eye_y": -0.18,
+    "eye_radius": 0.145,
+    "mouth_y": 0.34,
+    "mouth_width": 0.28,
+    "show_antenna": true,
+    "feature_glow": true
+  },
+  "expressions": {
+    "overclock": {
+      "base": "starstruck",
+      "settle_ms": 180,
+      "spring": 0.8,
+      "params": { "eye_scale": 1.22, "mouth_open": 0.65, "mouth_smile": 0.9, "glow": 1.0 }
+    },
+    "standby": {
+      "base": "sleepy",
+      "settle_ms": 700,
+      "params": { "eye_open_l": 0.16, "eye_open_r": 0.16, "mouth_open": 0.0, "mouth_smile": 0.0 }
+    },
+    "alert": {
+      "base": "angry",
+      "settle_ms": 120,
+      "spring": 0.7,
+      "params": { "eye_open_l": 0.9, "eye_open_r": 0.9, "mouth_open": 0.75, "mouth_smile": -0.4, "glow": 1.0 }
+    }
+  },
+  "animations": {
+    "boot": [
+      { "expr": "standby", "hold_ms": 400 },
+      { "expr": "surprised", "hold_ms": 300, "blink": true },
+      { "expr": "thinking", "hold_ms": 350, "look": [-0.7, 0] },
+      { "expr": "curious", "hold_ms": 350, "look": [0.7, 0] },
+      { "expr": "happy", "hold_ms": 500, "talk": 0.5 }
+    ],
+    "glitch": [
+      { "expr": "alert", "hold_ms": 160, "look": [-0.8, -0.3] },
+      { "expr": "confused", "hold_ms": 140, "look": [0.8, 0.2] },
+      { "expr": "overclock", "hold_ms": 220, "talk": 0.9 },
+      { "expr": "neutral", "hold_ms": 350, "look": [0, 0] }
+    ]
+  }
+}

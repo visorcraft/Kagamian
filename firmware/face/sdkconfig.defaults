@@ -1,0 +1,77 @@
+# Default settings for the face firmware on the ESP32-P4X-Function-EV-Board.
+# Same foundation as the self-test (see ../../docs/03-esp-idf-for-this-chip.md),
+# plus the choices for the face.
+
+# --- Flash memory: 16 MB, Boya chip ---
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_ESPTOOLPY_FLASHSIZE="16MB"
+CONFIG_SPI_FLASH_SUPPORT_BOYA_CHIP=y
+
+# --- Extra RAM (PSRAM): 32 MB, hex interface, 200 MHz ---
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_HEX=y
+CONFIG_SPIRAM_SPEED_200M=y
+# Allocate lwIP/Wi-Fi dynamic buffers from 32 MB PSRAM first to preserve internal SRAM.
+CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP=y
+
+# --- Console: the USB cable ---
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+
+# --- Partition table: two application slots for network updates, see partitions.csv ---
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+CONFIG_PARTITION_TABLE_OFFSET=0x10000
+
+# --- Build fully optimised for speed, not for debugging ---
+# ESP-IDF's default is debug-level optimisation, which makes the drawing code
+# several times slower.
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+
+# --- Board support package: the 7-inch screen, 16-bit colour, two frame buffers ---
+# The package is used only to switch the parts on. No graphics library is involved.
+CONFIG_BSP_LCD_TYPE_1024_600=y
+CONFIG_BSP_LCD_COLOR_FORMAT_RGB565=y
+CONFIG_BSP_LCD_DPI_BUFFER_NUMS=2
+
+# --- Camera: the sensor on this board is an OV02C10, and Espressif's sensor
+# package has no driver for it. The driver is carried in components/. ---
+CONFIG_CAMERA_OV02C10=y
+CONFIG_CAMERA_OV02C10_AUTO_DETECT=y
+CONFIG_CAMERA_OV02C10_AUTO_DETECT_MIPI_INTERFACE_SENSOR=y
+CONFIG_ESP_VIDEO_ENABLE_ISP_PIPELINE_CONTROLLER=y
+
+# --- Robustness ---
+# A task that stops making progress restarts the board instead of hanging.
+CONFIG_ESP_TASK_WDT_PANIC=y
+# An application that does not mark itself valid is rolled back to the other
+# application slot, so a bad update cannot leave the board without a face.
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
+
+# --- Wireless through the ESP32-C6 module (ESP-Hosted over SDIO) ---
+# The same settings Espressif's own example for this board uses.
+CONFIG_SLAVE_IDF_TARGET_ESP32C6=y
+CONFIG_ESP_HOSTED_P4_DEV_BOARD_FUNC_BOARD=y
+# In ESP-Hosted, ACTIVE_HIGH means the reset pulse goes 1 -> 0 -> 1 (leaving
+# GPIO54 HIGH so the ESP32-C6 runs). ACTIVE_LOW drives 0 -> 1 -> 0 and holds
+# the C6 in permanent reset. Verified against the board's factory firmware.
+CONFIG_ESP_HOSTED_SDIO_RESET_ACTIVE_HIGH=y
+CONFIG_ESP_HOSTED_DFLT_TASK_STACK=6144
+CONFIG_ESP_HOSTED_DFLT_TASK_FROM_SPIRAM=y
+# The ESP32-C6 co-processor has no PSRAM; keep remote cache TX buffers at 0 even
+# when CONFIG_SPIRAM_TRY_ALLOCATE_WIFI_LWIP=y is enabled on the ESP32-P4 host.
+CONFIG_WIFI_RMT_CACHE_TX_BUFFER_NUM=0
+
+# --- Network command server (HTTP + WebSocket + TCP + mDNS) ---
+CONFIG_HTTPD_WS_SUPPORT=y
+CONFIG_HTTPD_WS_POST_HANDSHAKE_CB_SUPPORT=y
+CONFIG_HTTPD_MAX_REQ_HDR_LEN=2048
+CONFIG_LWIP_MAX_SOCKETS=28
+CONFIG_LWIP_LOCAL_HOSTNAME="kagamian"
+CONFIG_LWIP_TCP_SND_BUF_DEFAULT=32768
+CONFIG_LWIP_TCP_WND_DEFAULT=32768
+CONFIG_LWIP_TCP_RECVMBOX_SIZE=32
+CONFIG_LWIP_UDP_RECVMBOX_SIZE=16
+CONFIG_LWIP_TCPIP_RECVMBOX_SIZE=64
+CONFIG_LWIP_TCP_SACK_OUT=y
+CONFIG_FATFS_LFN_HEAP=y

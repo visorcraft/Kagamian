@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "id": "mochi-cat",
+  "name": "Mochi Cat",
+  "author": "kagamian",
+  "description": "Soft pastel kitty with perked ears, whiskers, tiny nose, and a :3 smile.",
+  "default_mood": "happy",
+  "theme": {
+    "bg_top": "#2D1B36",
+    "bg_bottom": "#4A2B4F",
+    "glow_color": "#FFB6C1",
+    "bg_fx": "gradient",
+    "head_shape": "cat",
+    "face_color": "#FFF0E5",
+    "rim_color": "#E5B49A",
+    "feature_color": "#3D262E",
+    "highlight_color": "#FFFFFF",
+    "blush_color": "#FF8DA1",
+    "mouth_fill_color": "#8C2D47",
+    "tongue_color": "#FF8FA3",
+    "accent_color": "#9B72CF",
+    "heart_color": "#FF5D8F",
+    "heart_edge_color": "#B5174E",
+    "bubble_bg": "#311C38",
+    "bubble_border": "#F9A8D4",
+    "bubble_fg": "#FFF5F7",
+    "eye_style": "cat",
+    "mouth_style": "cat",
+    "brow_style": "none",
+    "head_scale": 0.92,
+    "eye_spacing": 0.34,
+    "eye_y": -0.06,
+    "eye_radius": 0.125,
+    "mouth_y": 0.30,
+    "mouth_width": 0.22,
+    "blush_x": 0.54,
+    "blush_y": 0.22,
+    "show_whiskers": true,
+    "show_ear_inner": true,
+    "show_nose": true
+  },
+  "expressions": {
+    "purr": {
+      "base": "happy",
+      "settle_ms": 500,
+      "params": { "eye_squint": 0.95, "mouth_smile": 0.95, "blush": 0.85, "glow": 0.55 }
+    },
+    "pounce": {
+      "base": "mischievous",
+      "settle_ms": 180,
+      "spring": 0.75,
+      "params": { "eye_open_l": 1.0, "eye_open_r": 1.0, "eye_scale": 1.25, "mouth_smile": 0.7, "offset_y": 0.04 }
+    },
+    "boop": {
+      "base": "surprised",
+      "settle_ms": 140,
+      "spring": 0.85,
+      "params": { "eye_squint": 0.4, "blush": 1.0, "mouth_open": 0.45, "glow": 0.6 }
+    }
+  },
+  "animations": {
+    "purr_loop": {
+      "loops": 2,
+      "steps": [
+        { "expr": "purr", "hold_ms": 600, "look": [0, 0.1] },
+        { "expr": "love", "hold_ms": 550, "look": [0.15, 0] },
+        { "expr": "purr", "hold_ms": 600, "look": [-0.15, 0] }
+      ]
+    },
+    "zoomies": [
+      { "expr": "pounce", "hold_ms": 240, "look": [-0.8, 0.2] },
+      { "expr": "joy", "hold_ms": 240, "look": [0.8, -0.3] },
+      { "expr": "boop", "hold_ms": 260, "look": [0, -0.5] },
+      { "expr": "purr", "hold_ms": 550, "look": [0, 0] }
+    ]
+  }
+}

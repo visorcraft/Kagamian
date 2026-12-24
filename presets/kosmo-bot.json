@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "id": "kosmo-bot",
+  "name": "Kosmo Bot",
+  "author": "kagamian",
+  "description": "Starry-night space explorer with anime sparkle eyes and an orange beacon.",
+  "default_mood": "neutral",
+  "theme": {
+    "bg_top": "#060818",
+    "bg_bottom": "#15193B",
+    "glow_color": "#60A5FA",
+    "bg_fx": "stars",
+    "head_shape": "robot",
+    "face_color": "#F1F5F9",
+    "rim_color": "#64748B",
+    "feature_color": "#1E293B",
+    "highlight_color": "#FFFFFF",
+    "blush_color": "#FB7185",
+    "mouth_fill_color": "#334155",
+    "tongue_color": "#FB7185",
+    "accent_color": "#38BDF8",
+    "mark_blue_color": "#38BDF8",
+    "mark_red_color": "#F97316",
+    "heart_color": "#F43F5E",
+    "heart_edge_color": "#9F1239",
+    "star_color": "#FACC15",
+    "star_edge_color": "#CA8A04",
+    "bubble_bg": "#0F172A",
+    "bubble_border": "#38BDF8",
+    "bubble_fg": "#F8FAFC",
+    "eye_style": "anime",
+    "mouth_style": "minimal",
+    "brow_style": "thick",
+    "head_scale": 0.90,
+    "eye_spacing": 0.36,
+    "eye_y": -0.14,
+    "eye_radius": 0.145,
+    "brow_y": -0.46,
+    "mouth_y": 0.34,
+    "mouth_width": 0.22,
+    "blush_x": 0.54,
+    "blush_y": 0.20,
+    "show_antenna": true
+  },
+  "expressions": {
+    "orbit": {
+      "base": "starstruck",
+      "settle_ms": 400,
+      "params": { "glow": 1.0, "blush": 0.4, "mouth_smile": 0.85, "mouth_open": 0.35 }
+    },
+    "launch": {
+      "base": "joy",
+      "settle_ms": 200,
+      "spring": 0.9,
+      "params": { "offset_y": -0.08, "mouth_open": 0.6, "glow": 0.95 }
+    }
+  },
+  "animations": {
+    "liftoff": [
+      { "expr": "thinking", "hold_ms": 350, "look": [0, 0.3] },
+      { "expr": "surprised", "hold_ms": 300, "look": [0, -0.5] },
+      { "expr": "launch", "hold_ms": 550 },
+      { "expr": "orbit", "hold_ms": 700, "blink": true }
+    ]
+  }
+}

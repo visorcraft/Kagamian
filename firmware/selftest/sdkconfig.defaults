@@ -1,0 +1,33 @@
+# Default settings for the ESP32-P4X-Function-EV-Board (ESP32-P4 chip revision v3.2).
+# These are used once, when "idf.py set-target esp32p4" creates the sdkconfig file.
+# Later changes belong in the sdkconfig file (idf.py menuconfig).
+
+# --- Flash memory: the board has 16 MB. ESP-IDF would otherwise assume 2 MB. ---
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_ESPTOOLPY_FLASHSIZE="16MB"
+
+# --- Flash chip: the board is fitted with a Boya chip. ---
+# Without this, ESP-IDF warns on every start that it is using a generic driver.
+CONFIG_SPI_FLASH_SUPPORT_BOYA_CHIP=y
+
+# --- Extra RAM (PSRAM): 32 MB, hex interface, 200 MHz, as fitted on the board. ---
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_HEX=y
+CONFIG_SPIRAM_SPEED_200M=y
+
+# --- Console: the USB cable ("USB Serial/JTAG" port). ---
+# ESP-IDF's default sends the main output to UART0 on pins GPIO37/GPIO38, which
+# this board does not connect to a USB socket. Output then only reaches the USB
+# cable as a copy, and keyboard input does not work over USB at all.
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+
+# --- Partition table: see partitions.csv. ---
+# On the ESP32-P4 the bootloader starts at 0x2000, not at 0x0, because the first
+# two flash sectors are reserved for the chip's key manager. With the partition
+# table at its usual place (0x8000) that leaves the bootloader only 24 kB, and
+# ESP-IDF's default bootloader nearly fills that. The table is placed at 0x10000
+# to give the bootloader room. The board's original firmware used this position too.
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+CONFIG_PARTITION_TABLE_OFFSET=0x10000
